@@ -1,5 +1,8 @@
-# aiskills-dev.github.io
+# craftlab-ai.github.io
 
-Landing page for the [AI Skills](https://github.com/aiskills-dev) organization. Static HTML, no build step. Live at https://aiskills-dev.github.io/
+Official portal and landing page for **[CraftLab AI](https://github.com/craftlab-ai)** — an open AI research and engineering lab building **Agent Skills**, **Harnesses**, **AI Agents**, and applied research prototypes in public.
 
-Changes go in through pull requests.
+- Live site: https://craftlab-ai.github.io/
+- Static HTML/CSS/JS with zero build step (`.nojekyll` enabled).
+- Brand assets in [`assets/`](assets/).
+- License: [MIT](LICENSE).

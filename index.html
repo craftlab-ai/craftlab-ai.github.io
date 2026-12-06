@@ -3,169 +3,528 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Skills: an open organization building open-source projects together</title>
-<meta name="description" content="AI Skills is an open organization where anyone can build open-source projects in public, together. Mission: make useful tools and agent skills that anyone can read, use and improve. First project: skillcraft.">
-<link rel="canonical" href="https://aiskills-dev.github.io/">
+<title>CraftLab AI — Open AI Research Lab · Skills, Harnesses &amp; Agents</title>
+<meta name="description" content="CraftLab AI is an open AI research and engineering lab building portable agent skills, evaluation harnesses, autonomous agents, and multimodal AI tools in public.">
+<link rel="canonical" href="https://craftlab-ai.github.io/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/svg+xml" href="assets/craftlab-mark.svg">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="AI Skills">
-<meta property="og:title" content="AI Skills: an open organization building open-source projects together">
-<meta property="og:description" content="An open organization building open-source projects together, in public. Anyone can propose, build and improve. First project: skillcraft.">
-<meta property="og:url" content="https://aiskills-dev.github.io/">
-<meta property="og:image" content="https://aiskills-dev.github.io/skillcraft/assets/og.png">
+<meta property="og:site_name" content="CraftLab AI">
+<meta property="og:title" content="CraftLab AI — Open AI Research Lab · Skills, Harnesses &amp; Agents">
+<meta property="og:description" content="Open research and engineering for AI agent skills, harnesses, autonomous workflows, and multimodal systems.">
+<meta property="og:url" content="https://craftlab-ai.github.io/">
+<meta property="og:image" content="https://craftlab-ai.github.io/assets/craftlab-og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Skills: an open organization building open-source projects together">
-<meta name="twitter:description" content="An open organization building open-source projects together, in public.">
-<meta name="twitter:image" content="https://aiskills-dev.github.io/skillcraft/assets/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiskills-dev.github.io/#org","name":"AI Skills","url":"https://aiskills-dev.github.io/","sameAs":["https://github.com/aiskills-dev"],"description":"Open organization building open-source projects together, in public. Anyone can propose, build and improve."},{"@type":"WebSite","name":"AI Skills","url":"https://aiskills-dev.github.io/","publisher":{"@id":"https://aiskills-dev.github.io/#org"}},{"@type":"SoftwareSourceCode","name":"voxcraft","codeRepository":"https://github.com/aiskills-dev/voxcraft","license":"https://opensource.org/licenses/MIT","url":"https://aiskills-dev.github.io/voxcraft/","description":"Open-source multi-voice text-to-speech audiobook generator: one voice per character.","author":{"@id":"https://aiskills-dev.github.io/#org"}},{"@type":"SoftwareSourceCode","name":"skillcraft","codeRepository":"https://github.com/aiskills-dev/skillcraft","programmingLanguage":["Python","JavaScript"],"license":"https://opensource.org/licenses/MIT","url":"https://aiskills-dev.github.io/skillcraft/","description":"Vertical explainer video generator with word-synced captions, packaged as an agent Skill.","author":{"@id":"https://aiskills-dev.github.io/#org"}}]}</script>
+<meta name="twitter:title" content="CraftLab AI — Open AI Research Lab">
+<meta name="twitter:description" content="Open research and engineering for AI agent skills, harnesses, and autonomous systems.">
+<meta name="twitter:image" content="https://craftlab-ai.github.io/assets/craftlab-og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://craftlab-ai.github.io/#org",
+      "name": "CraftLab AI",
+      "url": "https://craftlab-ai.github.io/",
+      "sameAs": ["https://github.com/craftlab-ai"],
+      "description": "Open AI research and engineering lab building agent skills, execution harnesses, AI agents, and applied prototypes in public."
+    },
+    {
+      "@type": "WebSite",
+      "name": "CraftLab AI",
+      "url": "https://craftlab-ai.github.io/",
+      "publisher": {"@id": "https://craftlab-ai.github.io/#org"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "skillcraft",
+      "codeRepository": "https://github.com/craftlab-ai/skillcraft",
+      "programmingLanguage": ["Python", "JavaScript"],
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://craftlab-ai.github.io/skillcraft/",
+      "description": "Multimodal AI video skill that turns technical topics and scripts into 9:16 narrated explainer videos with word-synced captions.",
+      "author": {"@id": "https://craftlab-ai.github.io/#org"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "voxcraft",
+      "codeRepository": "https://github.com/craftlab-ai/voxcraft",
+      "programmingLanguage": ["JavaScript", "Python"],
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://craftlab-ai.github.io/voxcraft/",
+      "description": "Multi-voice AI neural TTS and script engine that separates narrator and characters with per-character voice synthesis.",
+      "author": {"@id": "https://craftlab-ai.github.io/#org"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "forma-skill",
+      "codeRepository": "https://github.com/craftlab-ai/forma-skill",
+      "programmingLanguage": ["Shell", "Forma-Pipe"],
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://github.com/craftlab-ai/forma-skill",
+      "description": "Tested Forma-Pipe recipes and strict verification harness teaching AI coding agents to model watertight 3D CAD assets.",
+      "author": {"@id": "https://craftlab-ai.github.io/#org"}
+    }
+  ]
+}
+</script>
 <style>
-@font-face{font-family:Sans;src:url(https://aiskills-dev.github.io/skillcraft/assets/fonts/sans.ttf);font-weight:200 800;font-display:swap}
-@font-face{font-family:Mono;src:url(https://aiskills-dev.github.io/skillcraft/assets/fonts/mono.ttf);font-weight:100 800;font-display:swap}
-:root{--lime:#c8f542;--ink:#0a0a0a;--paper:#f6f7f2;--pink:#f43f8a;--line:#0a0a0a22}
+@font-face{font-family:Sans;src:url(assets/fonts/sans.ttf);font-weight:200 800;font-display:swap}
+@font-face{font-family:Mono;src:url(assets/fonts/mono.ttf);font-weight:100 800;font-display:swap}
+:root{
+  --bg:#0A0A0B;
+  --surface:#121316;
+  --surface-2:#191B20;
+  --ink:#F6F7F2;
+  --muted:#A1A7B3;
+  --line:#252830;
+  --lime:#C8F542;
+  --lime-ink:#0A0A0B;
+  --radius:16px;
+}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:500 18px/1.55 Sans,system-ui,sans-serif;color:var(--ink);background:var(--paper);background-image:linear-gradient(#0000000a 1px,transparent 1px),linear-gradient(90deg,#0000000a 1px,transparent 1px);background-size:32px 32px}
+body{
+  font:500 17px/1.6 Sans,system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:36px 36px;
+  -webkit-font-smoothing:antialiased;
+}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2.5px solid var(--ink)}
-.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-.bar b{font:800 20px Mono,monospace}
-.bar nav{display:flex;gap:22px;align-items:center;font:700 13px Mono,monospace;text-transform:uppercase;letter-spacing:.06em}
-.bar nav a{text-decoration:none}
-.bar nav a:hover{text-decoration:underline}
-.bar .go{background:var(--ink);color:var(--lime);padding:8px 14px;border-radius:10px}
-.hero{padding:90px 0 70px;max-width:900px}
-.pill{display:inline-block;font:700 13px Mono,monospace;border:2px solid var(--ink);border-radius:999px;padding:3px 14px;background:#fff;margin-bottom:22px}
-h1{font:800 clamp(42px,7vw,88px)/1 Sans,system-ui,sans-serif;letter-spacing:-.035em}
-mark{background:var(--lime);padding:0 .12em;border-radius:.14em;color:var(--ink)}
-.sub{margin-top:24px;max-width:36em;font-size:21px}
-.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.btn{display:inline-block;border:2.5px solid var(--ink);border-radius:14px;padding:12px 20px;font-weight:800;text-decoration:none;background:var(--ink);color:var(--lime)}
-.btn.alt{background:#fff;color:var(--ink)}
-section{padding:70px 0;border-top:2.5px solid var(--ink)}
-.no{font:800 13px Mono,monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-h2{font:800 clamp(30px,4.4vw,52px)/1.05 Sans,system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:22px;max-width:18em}
-.lead{max-width:40em;font-size:20px}
-.row{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center;padding:34px 0;border-top:2px solid var(--line)}
-.row:first-of-type{border-top:0}
-.row h3{font:800 34px Mono,monospace;margin:6px 0 10px}
-.badge{display:inline-block;font:800 12px Mono,monospace;text-transform:uppercase;letter-spacing:.06em;background:var(--lime);border:2px solid var(--ink);border-radius:999px;padding:1px 10px}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.tags span{font:700 13px Mono,monospace;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;background:#fff}
-.shot img{width:100%;height:auto;display:block;border:4px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 var(--ink);background:#fff}
-.phones{display:flex;gap:14px;overflow-x:auto;padding:4px 10px 18px 4px}
-.phones img{flex:0 0 150px;width:150px;height:auto;border:4px solid var(--ink);border-radius:18px;background:#fff;display:block}
-.phones video{flex:0 0 190px;width:190px;border:4px solid var(--ink);border-radius:18px;background:#000;display:block}
-.more{margin-top:10px;border:2.5px dashed var(--ink);border-radius:16px;padding:28px;background:#ffffffaa;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
-.more h3{font:800 28px Sans,system-ui,sans-serif}
-.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
-.rules li{display:grid;grid-template-columns:54px 1fr;gap:6px;padding:22px 0;border-top:2px solid var(--line)}
-.rules .n{font:800 15px Mono,monospace;color:var(--pink);padding-top:4px}
-.rules h3{font:800 24px Sans,system-ui,sans-serif;margin-bottom:4px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
-.card .lab{font:800 13px Mono,monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
-pre{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:18px;overflow:auto;font:500 13.5px/1.6 Mono,monospace;margin-top:24px}
-.mission{background:var(--ink);color:#fff;border-radius:22px;padding:48px}
-.mission h2{color:#fff;max-width:20em;line-height:1.2}
-.mission mark{color:var(--ink)}
-footer{border-top:2.5px solid var(--ink);padding:44px 0 60px;font-size:15px}
-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
-footer h4{font:800 12px Mono,monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
-footer a{display:block;text-decoration:none;margin:4px 0}
-footer a:hover{text-decoration:underline}
-@media(max-width:820px){.row,.steps,.rules,footer .cols{grid-template-columns:1fr}.bar nav a:not(.go){display:none}.mission{padding:28px}.hero{padding-top:50px}}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* Top bar */
+.bar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(10,10,11,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 18px Mono,ui-monospace,monospace;letter-spacing:-.02em}
+.brand img{width:32px;height:32px;border-radius:8px;display:block;border:1px solid var(--line)}
+.bar nav{display:flex;gap:24px;align-items:center;font:600 13px Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.bar nav a{text-decoration:none;transition:color .15s}
+.bar nav a:hover{color:var(--ink)}
+.bar .go{
+  background:var(--lime);color:var(--lime-ink);
+  padding:8px 15px;border-radius:10px;font-weight:800;
+}
+.bar .go:hover{color:var(--lime-ink);opacity:.92}
+
+/* Hero */
+.hero{padding:92px 0 76px;max-width:940px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  font:700 12px Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  background:var(--surface);color:var(--lime);margin-bottom:24px;
+}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block}
+h1{font:800 clamp(40px,6.4vw,76px)/1.02 Sans,system-ui,sans-serif;letter-spacing:-.035em}
+h1 .accent{color:var(--lime)}
+.sub{margin-top:24px;max-width:40em;font-size:20px;color:var(--muted);line-height:1.55}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--lime);border-radius:12px;padding:12px 20px;
+  font:700 15px Sans,system-ui,sans-serif;text-decoration:none;
+  background:var(--lime);color:var(--lime-ink);cursor:pointer;transition:transform .15s,opacity .15s;
+}
+.btn:hover{transform:translateY(-1px);opacity:.94}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{border-color:#3b404d}
+
+/* Sections */
+section{padding:76px 0;border-top:1px solid var(--line)}
+.kicker{font:700 12px Mono,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+h2{font:800 clamp(28px,4vw,44px)/1.08 Sans,system-ui,sans-serif;letter-spacing:-.025em;margin-bottom:18px;max-width:20em}
+.lead{max-width:44em;font-size:18px;color:var(--muted)}
+
+/* Pillars grid */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.pillar{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;display:flex;flex-direction:column;gap:10px;
+}
+.pillar .idx{font:700 12px Mono,ui-monospace,monospace;color:var(--lime)}
+.pillar h3{font:800 20px Sans,system-ui,sans-serif}
+.pillar p{font-size:14.5px;color:var(--muted);line-height:1.5}
+
+/* Filter bar */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 8px}
+.flt{
+  font:700 13px Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;
+  background:var(--surface);color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:7px 15px;cursor:pointer;transition:all .15s;
+}
+.flt:hover{color:var(--ink);border-color:#3d4250}
+.flt.active{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+
+/* Project rows */
+.projects-list{margin-top:20px}
+.row{
+  display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center;
+  padding:36px 0;border-top:1px solid var(--line);
+}
+.row:first-child{border-top:0}
+.row.hidden{display:none}
+.badge{
+  display:inline-block;font:700 11.5px Mono,ui-monospace,monospace;text-transform:uppercase;
+  letter-spacing:.07em;background:rgba(200,245,66,.12);color:var(--lime);
+  border:1px solid rgba(200,245,66,.35);border-radius:999px;padding:3px 11px;
+}
+.row h3{font:800 30px Mono,ui-monospace,monospace;margin:10px 0 10px}
+.row p{color:var(--muted);font-size:16.5px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tags span{
+  font:600 12.5px Mono,ui-monospace,monospace;border:1px solid var(--line);
+  border-radius:8px;padding:3px 10px;background:var(--surface);color:#D5DAE3;
+}
+.shot img{
+  width:100%;height:auto;display:block;border:1px solid var(--line);
+  border-radius:14px;background:var(--surface-2);
+}
+.phones{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 14px}
+.phones img{flex:0 0 148px;width:148px;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);display:block}
+.phones video{flex:0 0 186px;width:186px;border:1px solid var(--line);border-radius:14px;background:#000;display:block}
+.codecard{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;
+  font:500 13.5px/1.65 Mono,ui-monospace,monospace;color:#E5E7EB;overflow-x:auto;
+}
+.codecard .cm{color:#7B8496}
+.codecard .ok{color:var(--lime)}
+
+.more{
+  margin-top:16px;border:1px dashed #363B47;border-radius:var(--radius);
+  padding:28px;background:var(--surface);
+  display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;
+}
+.more h3{font:800 22px Sans,system-ui,sans-serif;margin-bottom:4px}
+.more p{color:var(--muted);font-size:15.5px}
+
+/* Principles */
+.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 44px;margin-top:20px}
+.rules li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:24px 0;border-top:1px solid var(--line)}
+.rules .n{font:800 14px Mono,ui-monospace,monospace;color:var(--lime);padding-top:4px}
+.rules h3{font:800 20px Sans,system-ui,sans-serif;margin-bottom:4px}
+.rules p{color:var(--muted);font-size:15.5px}
+
+/* Quickstart & Join */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .lab{font:700 12px Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--lime);margin-bottom:8px}
+.card p{font-size:15px;color:var(--muted)}
+.card a{color:var(--ink)}
+
+.cli-box{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.cli-head{
+  display:flex;justify-content:space-between;align-items:center;padding:10px 16px;
+  border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap;gap:10px;
+}
+.cli-tabs{display:flex;gap:8px}
+.cli-tab{
+  font:700 12.5px Mono,ui-monospace,monospace;background:transparent;color:var(--muted);
+  border:1px solid transparent;border-radius:8px;padding:5px 11px;cursor:pointer;
+}
+.cli-tab.active{background:var(--bg);color:var(--lime);border-color:var(--line)}
+.copy-btn{
+  font:700 12px Mono,ui-monospace,monospace;background:var(--bg);color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;
+}
+.copy-btn:hover{border-color:var(--lime);color:var(--lime)}
+pre.cli-pre{padding:18px 20px;overflow:auto;font:500 13.5px/1.65 Mono,ui-monospace,monospace;color:#E5E7EB}
+
+/* Mission banner */
+.mission{
+  background:linear-gradient(135deg,#121418 0%,#171A21 100%);
+  border:1px solid var(--line);border-radius:20px;padding:46px;
+}
+.mission h2{max-width:22em;line-height:1.15}
+
+footer{border-top:1px solid var(--line);padding:48px 0 64px;font-size:14.5px;color:var(--muted)}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer h4{font:700 12px Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);margin-bottom:10px}
+footer a{display:block;text-decoration:none;margin:5px 0}
+footer a:hover{color:var(--ink);text-decoration:underline}
+
+@media(max-width:900px){
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .row,.steps,.rules,footer .cols{grid-template-columns:1fr}
+  .bar nav a:not(.go){display:none}
+  .mission{padding:28px}
+  .hero{padding:56px 0 48px}
+}
+@media(max-width:540px){
+  .pillars{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div class="bar"><div class="wrap"><b>ai skills</b><nav><a href="#projects">Projects</a><a href="#principles">Principles</a><a href="#mission">Mission</a><a href="#join">Join</a><a class="go" href="https://github.com/aiskills-dev">GitHub</a></nav></div></div>
-<div class="wrap">
-<header class="hero">
-<span class="pill">Free to use · MIT licensed</span>
-<h1>Open-source tools and skills, <mark>built in the open</mark>.</h1>
-<p class="sub">AI Skills is an open organization. We build projects in public, review every change in public, and invite anyone to start, fix or shape what comes next.</p>
-<div class="cta"><a class="btn" href="#join">Build with us</a><a class="btn alt" href="#projects">See the projects</a></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="assets/craftlab-mark.svg" alt="CraftLab AI monogram" width="32" height="32">
+      <span>CraftLab AI</span>
+    </a>
+    <nav>
+      <a href="#pillars">Pillars</a>
+      <a href="#projects">Projects</a>
+      <a href="#principles">Standards</a>
+      <a href="#join">Contribute</a>
+      <a class="go" href="https://github.com/craftlab-ai">GitHub</a>
+    </nav>
+  </div>
 </header>
+
+<div class="wrap">
+  <section class="hero" style="border-top:0">
+    <span class="pill">Open AI Lab · MIT Licensed</span>
+    <h1>Open research &amp; tooling for <span class="accent">skills, harnesses, and AI agents</span>.</h1>
+    <p class="sub">CraftLab AI is an open-source research and engineering laboratory. We build inspectable agent skills, deterministic execution harnesses, neural voice/video pipelines, and practical AI prototypes in public.</p>
+    <div class="cta">
+      <a class="btn" href="#projects">Explore the lab</a>
+      <a class="btn alt" href="https://github.com/craftlab-ai">GitHub organization</a>
+    </div>
+  </section>
 </div>
 
-<section id="projects"><div class="wrap">
-<div class="no">01 / The projects</div>
-<h2>Each project is a repo anyone can read, run and improve.</h2>
+<section id="pillars">
+  <div class="wrap">
+    <div class="kicker">01 / Research Pillars</div>
+    <h2>Everything around building reliable AI systems, structured in four tracks.</h2>
+    <p class="lead">Each repository explores a concrete layer of modern AI engineering — portable instructions for agents, verification harnesses, multimodal synthesis, and applied research.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="idx">PILLAR 01</span>
+        <h3>Agent Skills</h3>
+        <p>Self-contained <code>SKILL.md</code> modules that give coding and creative agents repeatable, verified workflows.</p>
+      </div>
+      <div class="pillar">
+        <span class="idx">PILLAR 02</span>
+        <h3>Harnesses</h3>
+        <p>Strict verification loops, CLI wrappers, and deterministic checks so agent outputs are measurable, not guessed.</p>
+      </div>
+      <div class="pillar">
+        <span class="idx">PILLAR 03</span>
+        <h3>AI Agents</h3>
+        <p>End-to-end autonomous task pipelines bridging planning, tool execution, multimodal media, and human review.</p>
+      </div>
+      <div class="pillar">
+        <span class="idx">PILLAR 04</span>
+        <h3>Open Research</h3>
+        <p>Applied experiments in neural voice casting, programmatic video synthesis, 3D CAD generation, and benchmarks.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="row">
-<div>
-<span class="badge">Active</span>
-<h3>skillcraft</h3>
-<p>Turns a script and a few scene blocks into a vertical 9:16 MP4 with narration, word-by-word captions and a progress bar. It ships as an agent skill, so an agent can take a technical topic and produce the video, with a human reviewing it before anything is posted.</p>
-<div class="tags"><span>Python</span><span>JavaScript</span><span>ffmpeg</span><span>MIT</span></div>
-<div class="cta" style="margin-top:14px"><a class="btn" href="https://github.com/aiskills-dev/skillcraft">Repository</a><a class="btn alt" href="https://aiskills-dev.github.io/skillcraft/">Project page</a></div>
-</div>
-<div>
-<div class="phones">
-<video src="https://aiskills-dev.github.io/skillcraft/videos/rewindcraft.mp4" poster="https://aiskills-dev.github.io/skillcraft/assets/gallery/rewind-hook.jpg" controls playsinline preload="none" aria-label="skillcraft example video"></video>
-<img loading="lazy" src="https://aiskills-dev.github.io/skillcraft/assets/gallery/vox-voices.jpg" alt="Frame from an example video" width="360" height="640">
-<img loading="lazy" src="https://aiskills-dev.github.io/skillcraft/assets/gallery/oss-search.jpg" alt="Frame from an example video" width="360" height="640">
-</div>
-<p style="font-size:15px">Example videos are narrated in Brazilian Portuguese.</p>
-</div>
-</div>
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker">02 / Lab Projects</div>
+    <h2>Inspectable repos you can clone, verify, and extend.</h2>
+    <div class="filters" role="tablist" aria-label="Filter projects by pillar">
+      <button class="flt active" data-filter="all">All (3)</button>
+      <button class="flt" data-filter="skills">Skills</button>
+      <button class="flt" data-filter="harnesses">Harnesses</button>
+      <button class="flt" data-filter="agents">Agents</button>
+      <button class="flt" data-filter="research">Research</button>
+    </div>
 
-<div class="row">
-<div>
-<span class="badge">Active</span>
-<h3>voxcraft</h3>
-<p>Reads a chapter, splits narrator and characters, lets you fix who speaks each line, then generates audio with one voice per character. Built for fanfiction and long texts. The interface is in Brazilian Portuguese.</p>
-<div class="tags"><span>Text to speech</span><span>Audiobook</span><span>MIT</span></div>
-<div class="cta" style="margin-top:14px"><a class="btn" href="https://github.com/aiskills-dev/voxcraft">Repository</a><a class="btn alt" href="https://aiskills-dev.github.io/voxcraft/">Project page</a></div>
-</div>
-<div class="shot"><a href="https://aiskills-dev.github.io/voxcraft/"><img src="assets/voxcraft-landing.png" alt="Screenshot of the voxcraft landing page: a script sheet with narrator and two characters, each with its own voice" loading="lazy" width="900" height="394"></a></div>
-</div>
+    <div class="projects-list">
+      <!-- skillcraft -->
+      <article class="row" data-pillars="skills agents research">
+        <div>
+          <span class="badge">Skill · Multimodal AI</span>
+          <h3>skillcraft</h3>
+          <p>Turns a technical topic or script into a vertical 9:16 explainer MP4 with neural narration, word-synced captions, procedural SFX, and scene blocks. Packaged as a portable agent skill with human-in-the-loop review.</p>
+          <div class="tags"><span>Agent Skill</span><span>Python</span><span>Playwright</span><span>ffmpeg</span><span>MIT</span></div>
+          <div class="cta" style="margin-top:16px">
+            <a class="btn" href="https://github.com/craftlab-ai/skillcraft">Repository</a>
+            <a class="btn alt" href="/skillcraft/">Project page</a>
+          </div>
+        </div>
+        <div>
+          <div class="phones">
+            <video src="/skillcraft/videos/rewindcraft.mp4" poster="assets/rewind-hook.jpg" controls playsinline preload="none" aria-label="skillcraft example video"></video>
+            <img loading="lazy" src="assets/vox-voices.jpg" alt="Frame from skillcraft explainer video" width="360" height="640">
+            <img loading="lazy" src="assets/oss-search.jpg" alt="Frame from skillcraft explainer video" width="360" height="640">
+          </div>
+          <p style="font-size:13.5px;color:var(--muted)">Rendered 9:16 frames and narrated demo (PT-BR).</p>
+        </div>
+      </article>
 
-<div class="more">
-<div><h3>More projects on the way.</h3><p>Tell us what to build next. Open an issue with the problem and who it helps.</p></div>
-<a class="btn" href="https://github.com/aiskills-dev/aiskills-dev.github.io/issues">Propose a project</a>
-</div>
-</div></section>
+      <!-- voxcraft -->
+      <article class="row" data-pillars="research skills agents">
+        <div>
+          <span class="badge">AI Voice · Neural TTS</span>
+          <h3>voxcraft</h3>
+          <p>Multi-voice AI voice synthesis and dialogue-parsing engine. Separates narrator and characters across long scripts or chapters, supports neural <code>edge-tts</code> voice casting, emotion pacing, and runs zero-install in the browser or via local Python backend.</p>
+          <div class="tags"><span>AI Voice</span><span>Neural TTS</span><span>Agent Skill</span><span>Python</span><span>MIT</span></div>
+          <div class="cta" style="margin-top:16px">
+            <a class="btn" href="https://github.com/craftlab-ai/voxcraft">Repository</a>
+            <a class="btn alt" href="/voxcraft/">Live Web App</a>
+          </div>
+        </div>
+        <div class="shot">
+          <a href="/voxcraft/">
+            <img src="assets/voxcraft-landing.png" alt="Screenshot of voxcraft separating narrator and character lines with per-character voices" loading="lazy" width="900" height="394">
+          </a>
+        </div>
+      </article>
 
-<section id="principles"><div class="wrap">
-<div class="no">02 / Shared by every project</div>
-<h2>The same rules hold across the organization.</h2>
-<ol class="rules">
-<li><span class="n">01</span><div><h3>Open source</h3><p>Every line is on GitHub under a permissive license. Read it, fork it, build on it.</p></div></li>
-<li><span class="n">02</span><div><h3>Built in public</h3><p>Code, discussion and decisions happen in public repositories.</p></div></li>
-<li><span class="n">03</span><div><h3>Documented first</h3><p>A README and a clear way to run it come before new features.</p></div></li>
-<li><span class="n">04</span><div><h3>Reviewed by people</h3><p>Changes enter the main branch through pull requests, with a human review and checks before delivery.</p></div></li>
-<li><span class="n">05</span><div><h3>Honest</h3><p>We credit what we build on, show real results and make no claims we cannot check.</p></div></li>
-<li><span class="n">06</span><div><h3>Welcoming</h3><p>Beginners are welcome. Questions are contributions too.</p></div></li>
-</ol>
-</div></section>
+      <!-- forma-skill -->
+      <article class="row" data-pillars="skills harnesses agents">
+        <div>
+          <span class="badge">Skill · Verification Harness</span>
+          <h3>forma-skill</h3>
+          <p>Tested Forma-Pipe recipes and strict verification harness for AI coding agents modeling 3D parts with Forma. Enforces watertight geometry checks (<code>WT=ok NM=0</code>), pitfalls guides, and CI validation across GLB, STL, 3MF, and STEP.</p>
+          <div class="tags"><span>Agent Skill</span><span>Harness</span><span>3D CAD</span><span>MCP / CLI</span><span>MIT</span></div>
+          <div class="cta" style="margin-top:16px">
+            <a class="btn" href="https://github.com/craftlab-ai/forma-skill">Repository</a>
+            <a class="btn alt" href="https://github.com/craftlab-ai/forma-skill/blob/main/SKILL.md">Read SKILL.md</a>
+          </div>
+        </div>
+        <div class="codecard">
+          <div class="cm"># Strict watertight verification harness</div>
+          <div>$ npx -y forma-3d model enclosure.forma --strict</div>
+          <div class="ok">WT=ok NM=0  volume=42.8cm3  export=enclosure.glb</div>
+          <br>
+          <div class="cm"># 8 / 8 tested CAD recipes validated in CI</div>
+          <div>vase · flange · enclosure · gear · hex-nut · bolt · tee · house</div>
+        </div>
+      </article>
+    </div>
 
-<section id="mission"><div class="wrap">
-<div class="mission">
-<div class="no" style="color:var(--lime)">03 / Our mission</div>
-<h2>Build useful things in the open, and make them easy for anyone to <mark>use, learn from and improve</mark>.</h2>
-<p class="lead">We focus on tools and agent skills: small, documented workflows that AI agents and people can follow. A project here is not finished when it ships. It is finished when a stranger can read it, run it and send a fix.</p>
-</div>
-</div></section>
+    <div class="more">
+      <div>
+        <h3>New harnesses, agents &amp; research prototypes incoming.</h3>
+        <p>Have an idea for an evaluation harness, agent skill, or AI experiment? Open a lab proposal.</p>
+      </div>
+      <a class="btn" href="https://github.com/craftlab-ai/.github/issues/new?template=research-proposal.yml">Propose an experiment</a>
+    </div>
+  </div>
+</section>
 
-<section id="join"><div class="wrap">
-<div class="no">04 / Join the build</div>
-<h2>Three ways to take part, none of them need permission.</h2>
-<div class="steps">
-<div class="card"><div class="lab">1 / Use and report</div><p>Try a project and open an issue with what broke or what you would want next.</p></div>
-<div class="card"><div class="lab">2 / Fix and improve</div><p>Pick an open issue, especially ones labeled <code>good first issue</code>, and send a pull request.</p></div>
-<div class="card"><div class="lab">3 / Propose a project</div><p>Have an idea that fits the mission? Open an issue on the <a href="https://github.com/aiskills-dev/aiskills-dev.github.io/issues">organization site repo</a> describing the problem and who it helps.</p></div>
-</div>
-<pre>git clone https://github.com/aiskills-dev/skillcraft
+<section id="principles">
+  <div class="wrap">
+    <div class="kicker">03 / Engineering Standards</div>
+    <h2>How every CraftLab AI project is built.</h2>
+    <ol class="rules">
+      <li><span class="n">01</span><div><h3>Open source first</h3><p>MIT-licensed repositories with transparent architecture, roadmaps, and reproducible scripts.</p></div></li>
+      <li><span class="n">02</span><div><h3>Agent &amp; human readable</h3><p>Every tool pairs a human <code>README.md</code> with structured specs like <code>SKILL.md</code>, <code>AGENTS.md</code>, or <code>llms.txt</code>.</p></div></li>
+      <li><span class="n">03</span><div><h3>Harness-verified outputs</h3><p>Strict validation flags, smoke tests, and real artifacts before claiming a workflow works.</p></div></li>
+      <li><span class="n">04</span><div><h3>Zero hype, real craft</h3><p>We credit upstream projects, document edge cases and limits honestly, and keep tooling lightweight.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="mission">
+  <div class="wrap">
+    <div class="mission">
+      <div class="kicker">04 / Lab Thesis</div>
+      <h2>Make AI capabilities modular, verifiable, and <span style="color:var(--lime)">open to inspect and remix</span>.</h2>
+      <p class="lead" style="margin-top:16px">Modern AI systems are only as reliable as the skills, harnesses, and feedback loops around them. CraftLab AI exists to research and ship clean building blocks anyone — human or agent — can run locally.</p>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="kicker">05 / Quickstart &amp; Contribute</div>
+    <h2>Run a lab project in three commands.</h2>
+    <div class="steps">
+      <div class="card"><div class="lab">1 / Experiment</div><p>Clone any repo, run its strict check or local server, and open issues with real logs or edge cases.</p></div>
+      <div class="card"><div class="lab">2 / Build a Skill or Harness</div><p>Pick an open issue or add a verified recipe, benchmark, or agent skill via Pull Request.</p></div>
+      <div class="card"><div class="lab">3 / Propose Research</div><p>Submit a <a href="https://github.com/craftlab-ai/.github/issues/new?template=research-proposal.yml">research proposal</a> describing the hypothesis, target agents, and verification metric.</p></div>
+    </div>
+
+    <div class="cli-box">
+      <div class="cli-head">
+        <div class="cli-tabs">
+          <button class="cli-tab active" data-cli="skillcraft">skillcraft</button>
+          <button class="cli-tab" data-cli="voxcraft">voxcraft</button>
+          <button class="cli-tab" data-cli="forma">forma-skill</button>
+        </div>
+        <button class="copy-btn" id="copyCli">Copy</button>
+      </div>
+      <pre class="cli-pre" id="cliCode">git clone https://github.com/craftlab-ai/skillcraft
 cd skillcraft
-pip install -r requirements.txt</pre>
-</div></section>
+pip install -r requirements.txt
+python3 make.py examples/voxcraft --theme lime</pre>
+    </div>
+  </div>
+</section>
 
-<footer><div class="wrap"><div class="cols">
-<div><b style="font:800 20px Mono,monospace">ai skills</b><p style="margin-top:8px;max-width:22em">An open organization building open-source projects together, in public.</p></div>
-<div><h4>Projects</h4><a href="https://github.com/aiskills-dev/skillcraft">skillcraft</a><a href="https://github.com/aiskills-dev/voxcraft">voxcraft</a></div>
-<div><h4>Take part</h4><a href="https://github.com/aiskills-dev/aiskills-dev.github.io/issues">Issues</a><a href="#join">How to join</a></div>
-<div><h4>Organization</h4><a href="https://github.com/aiskills-dev">GitHub</a><a href="#mission">Mission</a></div>
-</div><p style="margin-top:30px;font-size:13px">MIT licensed projects. © AI Skills.</p></div></footer>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand" style="margin-bottom:10px">
+          <img src="assets/craftlab-mark.svg" alt="CraftLab AI monogram" width="28" height="28">
+          <span>CraftLab AI</span>
+        </div>
+        <p style="max-width:24em">Open AI research and engineering lab for skills, harnesses, agents, and applied prototypes.</p>
+      </div>
+      <div>
+        <h4>Repositories</h4>
+        <a href="https://github.com/craftlab-ai/skillcraft">skillcraft</a>
+        <a href="https://github.com/craftlab-ai/voxcraft">voxcraft</a>
+        <a href="https://github.com/craftlab-ai/forma-skill">forma-skill</a>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <a href="https://github.com/craftlab-ai/.github/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/craftlab-ai/.github/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/craftlab-ai/.github/issues/new?template=research-proposal.yml">Proposals</a>
+      </div>
+      <div>
+        <h4>Organization</h4>
+        <a href="https://github.com/craftlab-ai">GitHub</a>
+        <a href="#pillars">Research Pillars</a>
+        <a href="#mission">Lab Thesis</a>
+      </div>
+    </div>
+    <p style="margin-top:34px;font-size:13px">MIT licensed projects · © CraftLab AI</p>
+  </div>
+</footer>
+
+<script>
+const cmds = {
+  skillcraft: `git clone https://github.com/craftlab-ai/skillcraft\ncd skillcraft\npip install -r requirements.txt\npython3 make.py examples/voxcraft --theme lime`,
+  voxcraft: `git clone https://github.com/craftlab-ai/voxcraft\ncd voxcraft\npip install -r server/requirements.txt\npython server/server.py`,
+  forma: `git clone https://github.com/craftlab-ai/forma-skill\ncd forma-skill\nbash tests/run_examples.sh`
+};
+document.querySelectorAll('.flt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.flt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.projects-list .row').forEach(row => {
+      const show = f === 'all' || row.dataset.pillars.split(' ').includes(f);
+      row.classList.toggle('hidden', !show);
+    });
+  });
+});
+document.querySelectorAll('.cli-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.cli-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('cliCode').textContent = cmds[tab.dataset.cli];
+  });
+});
+document.getElementById('copyCli').addEventListener('click', async (e) => {
+  await navigator.clipboard.writeText(document.getElementById('cliCode').textContent);
+  e.target.textContent = 'Copied';
+  setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
+});
+</script>
 </body>
 </html>
