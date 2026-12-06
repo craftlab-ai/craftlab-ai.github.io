@@ -59,6 +59,15 @@
     },
     {
       "@type": "SoftwareSourceCode",
+      "name": "wondercraft",
+      "codeRepository": "https://github.com/craftlab-ai/wondercraft",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://craftlab-ai.github.io/wondercraft/",
+      "description": "AI tutor agent skill that turns any topic into 3-minute micro-lessons with XP, streaks, and FSRS spaced repetition.",
+      "author": {"@id": "https://craftlab-ai.github.io/#org"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
       "name": "forma-skill",
       "codeRepository": "https://github.com/craftlab-ai/forma-skill",
       "programmingLanguage": ["Shell", "Forma-Pipe"],
@@ -331,7 +340,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     <div class="kicker">02 / Lab Projects</div>
     <h2>Inspectable repos you can clone, verify, and extend.</h2>
     <div class="filters" role="tablist" aria-label="Filter projects by pillar">
-      <button class="flt active" data-filter="all">All (3)</button>
+      <button class="flt active" data-filter="all">All (4)</button>
       <button class="flt" data-filter="skills">Skills</button>
       <button class="flt" data-filter="harnesses">Harnesses</button>
       <button class="flt" data-filter="agents">Agents</button>
@@ -358,6 +367,27 @@ footer a:hover{color:var(--ink);text-decoration:underline}
             <img loading="lazy" src="assets/oss-search.jpg" alt="Frame from skillcraft explainer video" width="360" height="640">
           </div>
           <p style="font-size:13.5px;color:var(--muted)">Rendered 9:16 frames and narrated demo (PT-BR).</p>
+        </div>
+      </article>
+
+      <!-- wondercraft -->
+      <article class="row" data-pillars="skills agents research">
+        <div>
+          <span class="badge">Skill · AI Tutor</span>
+          <h3>wondercraft</h3>
+          <p>Turns any topic, link, or study notes into a personal course of 3-minute micro-lessons inside your AI agent, with a Socratic tutor, XP, daily streaks, and FSRS spaced repetition across read, listen, watch, and practice modes.</p>
+          <div class="tags"><span>Agent Skill</span><span>AI Tutor</span><span>FSRS</span><span>Microlearning</span><span>MIT</span></div>
+          <div class="cta" style="margin-top:16px">
+            <a class="btn" href="https://github.com/craftlab-ai/wondercraft">Repository</a>
+            <a class="btn alt" href="/wondercraft/">Project page</a>
+          </div>
+        </div>
+        <div class="codecard">
+          <div class="cm"># Inside any SKILL.md agent or chat</div>
+          <div class="ok">/aprender sistemas distribuidos</div>
+          <div>&rarr; 6 micro-lessons · 3 min each</div>
+          <div>&rarr; /ler · /ouvir · /assistir · /praticar</div>
+          <div>&rarr; +10 XP · FSRS review scheduled</div>
         </div>
       </article>
 
@@ -450,6 +480,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <div class="cli-head">
         <div class="cli-tabs">
           <button class="cli-tab active" data-cli="skillcraft">skillcraft</button>
+          <button class="cli-tab" data-cli="wondercraft">wondercraft</button>
           <button class="cli-tab" data-cli="voxcraft">voxcraft</button>
           <button class="cli-tab" data-cli="forma">forma-skill</button>
         </div>
@@ -476,6 +507,7 @@ python3 make.py examples/voxcraft --theme lime</pre>
       <div>
         <h4>Repositories</h4>
         <a href="https://github.com/craftlab-ai/skillcraft">skillcraft</a>
+        <a href="https://github.com/craftlab-ai/wondercraft">wondercraft</a>
         <a href="https://github.com/craftlab-ai/voxcraft">voxcraft</a>
         <a href="https://github.com/craftlab-ai/forma-skill">forma-skill</a>
       </div>
@@ -499,6 +531,7 @@ python3 make.py examples/voxcraft --theme lime</pre>
 <script>
 const cmds = {
   skillcraft: `git clone https://github.com/craftlab-ai/skillcraft\ncd skillcraft\npip install -r requirements.txt\npython3 make.py examples/voxcraft --theme lime`,
+  wondercraft: `git clone https://github.com/craftlab-ai/wondercraft ~/.claude/skills/wondercraft\n# Then in your AI agent:\n/aprender <topic>`,
   voxcraft: `git clone https://github.com/craftlab-ai/voxcraft\ncd voxcraft\npip install -r server/requirements.txt\npython server/server.py`,
   forma: `git clone https://github.com/craftlab-ai/forma-skill\ncd forma-skill\nbash tests/run_examples.sh`
 };
