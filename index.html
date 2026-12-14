@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CraftLab AI — Open AI Research Lab · Skills, Harnesses &amp; Agents</title>
+<title>CraftLab AI — Independent Research &amp; Product Engineering Lab</title>
 <meta name="description" content="CraftLab AI is an open AI research and engineering lab building portable agent skills, evaluation harnesses, autonomous agents, and multimodal AI tools in public.">
 <link rel="canonical" href="https://craftlab-ai.github.io/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -11,13 +11,13 @@
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CraftLab AI">
-<meta property="og:title" content="CraftLab AI — Open AI Research Lab · Skills, Harnesses &amp; Agents">
+<meta property="og:title" content="CraftLab AI — Independent Research &amp; Product Engineering Lab">
 <meta property="og:description" content="Open research and engineering for AI agent skills, harnesses, autonomous workflows, and multimodal systems.">
 <meta property="og:url" content="https://craftlab-ai.github.io/">
 <meta property="og:image" content="https://craftlab-ai.github.io/assets/craftlab-og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CraftLab AI — Open AI Research Lab">
-<meta name="twitter:description" content="Open research and engineering for AI agent skills, harnesses, and autonomous systems.">
+<meta name="twitter:title" content="CraftLab AI — Independent Research &amp; Product Engineering Lab">
+<meta name="twitter:description" content="Deterministic tools, verified artifacts, and open specifications.">
 <meta name="twitter:image" content="https://craftlab-ai.github.io/assets/craftlab-og.png">
 <script type="application/ld+json">
 {
@@ -84,565 +84,652 @@
 @font-face{font-family:Mono;src:url(assets/fonts/mono.ttf);font-weight:100 800;font-display:swap}
 
 :root{
-  --bg:#07080A;
-  --surface:#0E1014;
-  --surface-2:#14171D;
-  --surface-3:#1A1E26;
-  --ink:#F4F5F2;
-  --muted:#8E95A3;
-  --dim:#5E6573;
-  --line:rgba(255,255,255,.08);
-  --line-strong:rgba(255,255,255,.16);
+  --bg:#0E0F11;
+  --panel:#141619;
+  --panel-2:#1A1D21;
+  --ink:#F3F3EF;
+  --muted:#8B9099;
+  --dim:#595E67;
+  --line:#25282E;
+  --line-hi:#3B404A;
   --lime:#C8F542;
-  --lime-soft:rgba(200,245,66,.12);
-  --lime-glow:rgba(200,245,66,.22);
-  --lime-ink:#07080A;
-  --cyan:#38BDF8;
-  --radius:14px;
+  --lime-ink:#0E0F11;
+  --lime-text:#C8F542;
+  --amber:#E87A3E;
+  --bar-bg:rgba(14,15,17,.92);
+  --capy-fill:rgba(8,9,11,.74);
+  --capy-stroke:rgba(243,243,239,.26);
+  --capy-eye:rgba(243,243,239,.38);
+  --cad-stroke:#9FA5B0;
+  --cad-dim:#4F5560;
+  --wave-bar:#6D737F;
+  --wave-hi:#D8DCE3;
+  --cli-bg:#0A0B0D;
+  --cli-ink:#E4E7EE;
   --ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="light"]{
+  --bg:#F4F4F0;
+  --panel:#FFFFFF;
+  --panel-2:#ECECE6;
+  --ink:#111214;
+  --muted:#585D66;
+  --dim:#858B95;
+  --line:#DCDCD4;
+  --line-hi:#C2C2B8;
+  --lime:#C8F542;
+  --lime-ink:#111214;
+  --lime-text:#3F5A00;
+  --amber:#D96628;
+  --bar-bg:rgba(244,244,240,.92);
+  --capy-fill:rgba(17,18,20,.14);
+  --capy-stroke:rgba(17,18,20,.52);
+  --capy-eye:rgba(17,18,20,.72);
+  --cad-stroke:#3B404A;
+  --cad-dim:#9BA1AC;
+  --wave-bar:#9BA1AC;
+  --wave-hi:#111214;
+  --cli-bg:#141619;
+  --cli-ink:#E4E7EE;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font:400 15.5px/1.6 Sans,system-ui,-apple-system,Segoe UI,sans-serif;
+  font:400 15px/1.6 Sans,system-ui,-apple-system,Segoe UI,sans-serif;
   color:var(--ink);
-  background-color:var(--bg);
-  background-image:
-    radial-gradient(60% 420px at 50% 0%, rgba(200,245,66,.055), transparent 72%),
-    radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
-  background-size:100% 100%, 24px 24px;
-  background-position:0 0, 12px 12px;
+  background:var(--bg);
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  transition:background .28s var(--ease),color .28s var(--ease);
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 code{
-  font:500 .88em Mono,ui-monospace,monospace;
+  font:500 .86em Mono,ui-monospace,monospace;
   color:var(--ink);
-  background:rgba(255,255,255,.06);
+  background:var(--panel-2);
   border:1px solid var(--line);
-  padding:1px 6px;
-  border-radius:5px;
+  padding:1px 6px;border-radius:3px;
 }
 
-.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
 .mono{font-family:Mono,ui-monospace,monospace}
 
-/* Top bar */
+/* Top Drafting Header */
 .bar{
   position:sticky;top:0;z-index:40;
-  background:rgba(7,8,10,.82);
-  backdrop-filter:blur(16px);
+  background:var(--bar-bg);
+  backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
+  transition:background .28s var(--ease),border-color .28s var(--ease);
 }
-.bar .wrap{
+.bar-inner{
   display:flex;justify-content:space-between;align-items:center;
-  height:68px;gap:20px;
+  height:62px;gap:20px;
 }
 .brand{
-  display:inline-flex;align-items:center;gap:11px;
-  font:700 16px Mono,ui-monospace,monospace;letter-spacing:-.02em;
+  display:inline-flex;align-items:center;gap:10px;
+  font:700 14.5px Mono,ui-monospace,monospace;letter-spacing:.06em;
 }
-.brand img{
-  width:28px;height:28px;border-radius:7px;display:block;
-  border:1px solid var(--line-strong);
+.brand .slash{color:var(--dim)}
+.brand .cal-sq{
+  width:8px;height:8px;background:var(--amber);display:inline-block;
+  border-radius:1px;transition:transform .25s var(--ease),background .25s;
 }
+.brand:hover .cal-sq{transform:rotate(90deg);background:var(--lime)}
+
 .bar nav{
-  display:flex;gap:28px;align-items:center;
-  font:500 12px Mono,ui-monospace,monospace;
-  text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
+  display:flex;align-items:center;gap:6px;
+  font:500 11.5px Mono,ui-monospace,monospace;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
 }
-.bar nav a{position:relative;padding:6px 0;transition:color .2s var(--ease)}
-.bar nav a:hover{color:var(--ink)}
+.bar nav a{
+  position:relative;padding:8px 14px;
+  transition:color .2s var(--ease);
+}
+.bar nav a:hover,.bar nav a.active{color:var(--ink)}
 .bar nav a::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;
   background:var(--lime);transform:scaleX(0);transform-origin:left;
-  transition:transform .25s var(--ease);
+  transition:transform .26s var(--ease);
 }
-.bar nav a:hover::after{transform:scaleX(1)}
+.bar nav a:hover::after,.bar nav a.active::after{transform:scaleX(1)}
+.bar nav .sep{color:var(--dim);font-size:10px;user-select:none}
 
-.gh-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:8px 14px;border-radius:999px;
-  border:1px solid var(--line-strong);
-  background:var(--surface);
-  font:600 12.5px Mono,ui-monospace,monospace;
+.stamp{
+  display:inline-flex;align-items:center;gap:10px;
+  font:500 11px Mono,ui-monospace,monospace;letter-spacing:.08em;
+  color:var(--muted);
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:5px 10px;border-radius:3px;
+}
+.stamp .coords{color:var(--dim);min-width:86px;text-align:right}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font:600 10.5px Mono,ui-monospace,monospace;letter-spacing:.09em;
+  text-transform:uppercase;
   color:var(--ink);
-  transition:border-color .2s var(--ease),background .2s var(--ease),transform .2s var(--ease);
+  background:var(--panel-2);
+  border:1px solid var(--line-hi);
+  padding:4px 9px;border-radius:2px;
+  transition:border-color .2s,color .2s,background .2s,transform .15s;
 }
-.gh-pill:hover{border-color:rgba(200,245,66,.45);background:var(--surface-2);transform:translateY(-1px)}
-
-/* Live pulsing status dot */
-.dot{
+.theme-btn:hover{border-color:var(--lime-text);color:var(--lime-text);transform:translateY(-1px)}
+.theme-dot{
   width:7px;height:7px;border-radius:50%;
-  background:var(--lime);display:inline-block;
-  box-shadow:0 0 0 0 var(--lime-glow);
-  animation:pulse 2.4s ease-in-out infinite;
+  background:var(--ink);border:1px solid var(--ink);
+  transition:background .25s,border-color .25s;
 }
-@keyframes pulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(200,245,66,.45);opacity:1}
-  50%{box-shadow:0 0 0 6px rgba(200,245,66,0);opacity:.78}
-}
+[data-theme="light"] .theme-dot{background:transparent;border-color:var(--ink)}
 
-/* Structural Architectural Frame */
-.arch-frame{
+/* Main Structural Grid */
+.frame{
   border-left:1px solid var(--line);
   border-right:1px solid var(--line);
 }
 
-/* Hero (2-column Architectural Split) */
-.hero-sec{border-bottom:1px solid var(--line)}
-.hero-grid{
+/* HERO: 2-Column Drafting Table */
+.hero{
+  position:relative;
   display:grid;
-  grid-template-columns:1.12fr .88fr;
-  align-items:stretch;
+  grid-template-columns:1fr 1.04fr;
+  border-bottom:1px solid var(--line);
+}
+
+/* Subtle Translucent Capybara Walking Along the Drafting Line */
+.capy-rail{
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  height:28px;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:5;
+}
+.capy-walker{
+  position:absolute;
+  bottom:0;left:0;
+  width:42px;height:26px;
+  pointer-events:auto;
+  cursor:default;
+  animation:capyPatrol 36s linear infinite;
+}
+.capy-walker:hover{animation-play-state:paused}
+.capy-svg{
+  width:42px;height:26px;display:block;
+  animation:capyBob .72s ease-in-out infinite;
+}
+.capy-body{
+  fill:var(--capy-fill);
+  stroke:var(--capy-stroke);
+  stroke-width:1.15;
+  stroke-linejoin:round;
+  transition:stroke .25s,fill .25s;
+}
+.capy-leg{
+  stroke:var(--capy-stroke);
+  stroke-width:1.45;
+  stroke-linecap:round;
+  transition:stroke .25s;
+}
+.capy-eye{fill:var(--capy-eye);transition:fill .25s}
+.capy-walker:hover .capy-body{stroke:var(--lime-text);fill:var(--capy-fill)}
+.capy-walker:hover .capy-leg{stroke:var(--lime-text)}
+.capy-walker:hover .capy-eye{fill:var(--lime-text)}
+.leg-a{transform-box:fill-box;transform-origin:top center;animation:capyStepA .72s ease-in-out infinite}
+.leg-b{transform-box:fill-box;transform-origin:top center;animation:capyStepB .72s ease-in-out infinite}
+@keyframes capyPatrol{
+  0%{left:8px;transform:scaleX(1)}
+  48%{left:calc(100% - 50px);transform:scaleX(1)}
+  49%{left:calc(100% - 50px);transform:scaleX(-1)}
+  98%{left:8px;transform:scaleX(-1)}
+  100%{left:8px;transform:scaleX(1)}
+}
+@keyframes capyBob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-.9px)}
+}
+@keyframes capyStepA{
+  0%,100%{transform:rotate(-13deg)}
+  50%{transform:rotate(13deg)}
+}
+@keyframes capyStepB{
+  0%,100%{transform:rotate(13deg)}
+  50%{transform:rotate(-13deg)}
 }
 .hero-left{
-  padding:76px 48px 72px 40px;
+  padding:68px 48px 56px 44px;
   border-right:1px solid var(--line);
   display:flex;flex-direction:column;justify-content:center;
-}
-.pill{
-  display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
-  font:600 11.5px Mono,ui-monospace,monospace;
-  text-transform:uppercase;letter-spacing:.1em;
-  border:1px solid var(--line-strong);border-radius:999px;
-  padding:6px 14px;background:var(--surface);color:var(--muted);
-  margin-bottom:26px;
-}
-.pill strong{color:var(--ink);font-weight:600}
-h1{
-  font:700 clamp(38px,5vw,60px)/1.05 Sans,system-ui,sans-serif;
-  letter-spacing:-.035em;max-width:13ch;
-}
-h1 .accent{color:var(--lime)}
-.hero-sub{
-  margin-top:20px;max-width:44ch;
-  font-size:16.5px;color:var(--muted);line-height:1.6;
-}
-.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  border:1px solid var(--lime);border-radius:10px;
-  padding:11px 20px;
-  font:700 14px Sans,system-ui,sans-serif;
-  background:var(--lime);color:var(--lime-ink);
-  transition:transform .18s var(--ease),box-shadow .22s var(--ease),opacity .18s;
-}
-.btn:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(200,245,66,.2)}
-.btn.alt{
-  background:var(--surface);color:var(--ink);
-  border-color:var(--line-strong);font-weight:600;
-}
-.btn.alt:hover{border-color:rgba(255,255,255,.32);background:var(--surface-2);box-shadow:none}
-
-/* Right column: Lab Snapshot Bento */
-.hero-right{
-  padding:52px 40px;
-  display:flex;align-items:center;justify-content:center;
   position:relative;
 }
-.snapshot{
-  width:100%;
-  background:linear-gradient(180deg, rgba(20,23,29,.92), rgba(14,16,20,.96));
-  border:1px solid var(--line-strong);
-  border-radius:var(--radius);
-  padding:22px;
-  position:relative;
-  overflow:hidden;
-  box-shadow:0 24px 60px rgba(0,0,0,.45);
-}
-.snapshot::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(360px circle at var(--mx, 80%) var(--my, 15%), rgba(200,245,66,.08), transparent 60%);
-  opacity:.9;
-}
-.snap-head{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:18px;
-  font:600 11px Mono,ui-monospace,monospace;
-  text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
-}
-.snap-head .left{display:flex;align-items:center;gap:8px}
-.snap-head .sys{color:var(--dim);font-size:10.5px}
-.snap-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:12px;
-  margin-bottom:14px;
-}
-.metric{
-  background:rgba(7,8,10,.65);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:16px 16px 14px;
-  transition:border-color .22s var(--ease),transform .22s var(--ease);
-}
-.metric:hover{border-color:rgba(200,245,66,.35);transform:translateY(-2px)}
-.metric .val{
-  font:700 22px Mono,ui-monospace,monospace;
-  color:var(--lime);letter-spacing:-.02em;line-height:1.15;
-}
-.metric .lbl{
-  margin-top:6px;font-size:12.5px;color:var(--muted);
-}
-.cmd-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:rgba(7,8,10,.82);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:11px 14px;
-  font:500 12.5px Mono,ui-monospace,monospace;
+.hero-title{
+  font:800 clamp(46px,5.6vw,74px)/.98 Sans,system-ui,sans-serif;
+  letter-spacing:-.04em;
   color:var(--ink);
 }
-.cmd-bar code{
-  background:none;border:0;padding:0;color:var(--ink);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.hero-title span{display:block}
+.hero-sub{
+  margin-top:24px;max-width:42ch;
+  font-size:15.5px;color:var(--muted);line-height:1.6;
 }
-.cmd-bar .prompt{color:var(--lime);margin-right:6px}
-.copy-mini{
-  flex-shrink:0;
-  font:600 11px Mono,ui-monospace,monospace;
-  text-transform:uppercase;letter-spacing:.06em;
-  color:var(--muted);
-  border:1px solid var(--line);
-  border-radius:6px;padding:4px 9px;
-  transition:color .18s,border-color .18s,background .18s;
+.hero-actions{
+  display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;
 }
-.copy-mini:hover{color:var(--lime);border-color:rgba(200,245,66,.4);background:var(--lime-soft)}
 
-/* 4-Column Numbered Research Pillars Strip */
-.pillars-sec{border-bottom:1px solid var(--line)}
-.pillars-strip{
-  display:grid;grid-template-columns:repeat(4,1fr);
-}
-.pillar-col{
-  padding:32px 28px;
-  border-right:1px solid var(--line);
+/* Tactile Industrial Buttons */
+.btn{
   position:relative;
-  transition:background .25s var(--ease);
-}
-.pillar-col:last-child{border-right:0}
-.pillar-col::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg, var(--lime), transparent);
-  opacity:0;transition:opacity .25s var(--ease);
-}
-.pillar-col:hover{background:rgba(255,255,255,.02)}
-.pillar-col:hover::before{opacity:1}
-.pillar-col .num{
-  font:600 12px Mono,ui-monospace,monospace;
-  color:var(--lime);letter-spacing:.08em;display:block;margin-bottom:10px;
-}
-.pillar-col h3{font:600 16px Sans,system-ui,sans-serif;margin-bottom:6px;letter-spacing:-.01em}
-.pillar-col p{font-size:13.5px;color:var(--muted);line-height:1.5}
-
-/* Section Headers */
-.sec-pad{padding:72px 40px;border-bottom:1px solid var(--line)}
-.kicker{
-  font:600 11.5px Mono,ui-monospace,monospace;
-  text-transform:uppercase;letter-spacing:.12em;
-  color:var(--lime);margin-bottom:10px;
-}
-h2{
-  font:700 clamp(26px,3.2vw,36px)/1.15 Sans,system-ui,sans-serif;
-  letter-spacing:-.03em;max-width:24ch;
-}
-.sec-lead{
-  margin-top:10px;color:var(--muted);max-width:56ch;font-size:15.5px;
-}
-
-/* Filter Tabs */
-.projects-head{
-  display:flex;justify-content:space-between;align-items:flex-end;
-  gap:20px;flex-wrap:wrap;margin-bottom:28px;
-}
-.filter-tabs{
-  display:flex;gap:4px;border-bottom:1px solid var(--line);
-  margin-bottom:28px;overflow-x:auto;
-}
-.flt{
-  padding:10px 16px;
-  font:600 13px Mono,ui-monospace,monospace;
-  color:var(--muted);
-  position:relative;white-space:nowrap;
-  transition:color .18s var(--ease);
-}
-.flt:hover{color:var(--ink)}
-.flt.active{color:var(--ink)}
-.flt::after{
-  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
-  background:var(--lime);transform:scaleX(0);
-  transition:transform .25s var(--ease);
-}
-.flt.active::after{transform:scaleX(1)}
-
-/* 4-Column Architectural Project Cards */
-.projects-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
-}
-.proj-card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:16px;
-  display:flex;flex-direction:column;
-  position:relative;overflow:hidden;
-  transition:transform .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease);
-}
-.proj-card:hover{
-  transform:translateY(-3px);
-  border-color:rgba(200,245,66,.36);
-  box-shadow:0 18px 42px rgba(0,0,0,.42);
-}
-.proj-card.hidden{display:none}
-
-/* Animated SVG Schematic Header */
-.schematic{
-  position:relative;
-  height:142px;
-  border-radius:10px;
-  background:radial-gradient(120% 100% at 50% 0%, rgba(200,245,66,.05), rgba(7,8,10,.95));
-  border:1px solid var(--line);
-  margin-bottom:16px;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 22px;border-radius:3px;
+  font:700 12px Mono,ui-monospace,monospace;
+  text-transform:uppercase;letter-spacing:.1em;
+  border:1px solid var(--lime);
+  background:var(--lime);color:var(--lime-ink);
+  transition:transform .16s var(--ease),background .2s,color .2s,border-color .2s;
   overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
 }
-.schematic-tag{
-  position:absolute;top:9px;left:10px;z-index:2;
-  font:600 10px Mono,ui-monospace,monospace;
-  text-transform:uppercase;letter-spacing:.09em;
-  color:var(--muted);
-  background:rgba(7,8,10,.82);
-  border:1px solid var(--line);
-  border-radius:999px;padding:3px 8px;
+.btn .arr{display:inline-block;transition:transform .24s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn:active{transform:translateY(0)}
+
+.btn.alt{
+  background:var(--panel);color:var(--ink);
+  border-color:var(--line-hi);
 }
-.schematic svg{width:100%;height:100%;display:block}
-.flow-line{
-  stroke-dasharray:4 5;
-  animation:flow 1.8s linear infinite;
+.btn.alt::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--lime);transform:scaleY(0);transform-origin:bottom;
+  transition:transform .24s var(--ease);
 }
-@keyframes flow{
-  to{stroke-dashoffset:-18}
-}
-.scan-beam{
-  animation:scan 3.2s ease-in-out infinite;
-}
-@keyframes scan{
-  0%,100%{transform:translateX(-48px);opacity:.15}
-  50%{transform:translateX(48px);opacity:.7}
-}
-.bar-pulse{
-  transform-box:fill-box;transform-origin:bottom;
-  animation:barPulse 2.6s ease-in-out infinite;
-}
-.bar-pulse.d2{animation-delay:.35s}
-.bar-pulse.d3{animation-delay:.7s}
-@keyframes barPulse{
-  0%,100%{transform:scaleY(1);opacity:.7}
-  50%{transform:scaleY(1.16);opacity:1}
+.btn.alt:hover{border-color:var(--lime);color:var(--lime);background:var(--panel-2)}
+.btn.alt:hover::before{transform:scaleY(1)}
+
+.ref-stamp{
+  margin-top:26px;
+  font:500 11px Mono,ui-monospace,monospace;
+  letter-spacing:.1em;color:var(--dim);
 }
 
-.proj-top{
+/* Right Column: INSTRUMENTATION / ARTIFACT SPEC // 01-B */
+.hero-right{
+  padding:44px 44px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.018), transparent 72%);
+}
+.instrument-bench{
+  position:relative;
+  width:100%;
+  background:var(--panel);
+  border:1px solid var(--line-hi);
+}
+/* Corner Drafting Crosshairs (+) */
+.ch{
+  position:absolute;width:11px;height:11px;pointer-events:none;z-index:3;
+  transition:transform .28s var(--ease);
+}
+.ch::before,.ch::after{content:"";position:absolute;background:var(--muted);transition:background .25s}
+.ch::before{left:5px;top:0;width:1px;height:11px}
+.ch::after{top:5px;left:0;height:1px;width:11px}
+.ch.tl{top:-6px;left:-6px}
+.ch.tr{top:-6px;right:-6px}
+.ch.bl{bottom:-6px;left:-6px}
+.ch.br{bottom:-6px;right:-6px}
+.instrument-bench:hover .ch::before,
+.instrument-bench:hover .ch::after{background:var(--lime)}
+
+.bench-head{
   display:flex;justify-content:space-between;align-items:center;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line);
+  font:600 11px Mono,ui-monospace,monospace;
+  letter-spacing:.11em;color:var(--muted);
+}
+.bench-head .live{
+  display:inline-flex;align-items:center;gap:7px;color:var(--dim);font-size:10.5px;
+}
+.bench-head .led{
+  width:6px;height:6px;border-radius:1px;background:var(--lime);
+  animation:ledBlink 2.6s ease-in-out infinite;
+}
+@keyframes ledBlink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* 3 Interactive Instrument Zones */
+.zone{
+  position:relative;
+  padding:14px 18px 18px;
+  border-bottom:1px solid var(--line);
+  transition:background .25s var(--ease);
+  cursor:crosshair;
+}
+.zone:last-child{border-bottom:0}
+.zone:hover,.zone.linked{background:rgba(200,245,66,.035)}
+.zone-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:10px;
+  font:500 10.5px Mono,ui-monospace,monospace;
+  letter-spacing:.09em;color:var(--muted);
+}
+.zone-meta .status{
+  color:var(--dim);transition:color .2s;
+}
+.zone:hover .zone-meta .status,
+.zone.linked .zone-meta .status{color:var(--lime)}
+
+/* Zone 1: Isometric CAD Wireframe */
+.cad-wrap{height:142px;display:flex;align-items:center;justify-content:center}
+.cad-svg{width:280px;height:142px;overflow:visible}
+.cad-base{stroke:var(--cad-stroke);stroke-width:1.2;fill:none;transition:stroke .25s}
+.cad-dim{stroke:var(--cad-dim);stroke-width:.85;stroke-dasharray:3 3;fill:none;transition:stroke .25s}
+.cad-trace{
+  stroke:var(--lime);stroke-width:1.6;fill:none;
+  stroke-dasharray:420;stroke-dashoffset:420;
+  transition:stroke-dashoffset .85s var(--ease);
+}
+.zone-cad:hover .cad-trace,
+.zone-cad.linked .cad-trace{stroke-dashoffset:0}
+.zone-cad:hover .cad-dim,
+.zone-cad.linked .cad-dim{stroke:rgba(200,245,66,.5)}
+.zone-cad:hover .cad-hole,
+.zone-cad.linked .cad-hole{stroke:var(--lime)}
+.cad-scan{
+  stroke:var(--lime);stroke-width:1;opacity:0;
+  transition:opacity .25s;
+}
+.zone-cad:hover .cad-scan,
+.zone-cad.linked .cad-scan{
+  opacity:.55;
+  animation:cadSweep 2.2s ease-in-out infinite;
+}
+@keyframes cadSweep{
+  0%,100%{transform:translateX(-70px)}
+  50%{transform:translateX(70px)}
+}
+
+/* Zone 2: VOX / MULTI-CAST Acoustic Waveform */
+.vox-wrap{
+  display:flex;flex-direction:column;gap:10px;padding:4px 0 2px;
+}
+.fader-track{
+  position:relative;height:2px;background:var(--line-hi);
+}
+.fader-thumb{
+  position:absolute;top:-4px;width:24px;height:10px;
+  background:#363B44;border:1px solid #525864;border-radius:1px;
+  transition:transform .55s var(--ease),background .25s,border-color .25s;
+}
+.fader-thumb.top{right:18%}
+.fader-thumb.bot{right:26%}
+.zone-vox:hover .fader-thumb.top,
+.zone-vox.linked .fader-thumb.top{
+  transform:translateX(-46px);background:var(--lime);border-color:var(--lime);
+}
+.zone-vox:hover .fader-thumb.bot,
+.zone-vox.linked .fader-thumb.bot{
+  transform:translateX(30px);background:var(--ink);border-color:var(--ink);
+}
+.wave-bars{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  height:44px;
+}
+.wave-bars i{
+  display:block;width:3px;border-radius:1px;
+  background:var(--wave-bar);
+  height:var(--h, 16px);
+  transform-origin:center;
+  transition:background .25s;
+}
+.wave-bars i.hi{background:var(--wave-hi)}
+.zone-vox:hover .wave-bars i,
+.zone-vox.linked .wave-bars i{
+  animation:waveMove var(--d, .8s) ease-in-out infinite alternate;
+  animation-delay:var(--dl, 0s);
+}
+.zone-vox:hover .wave-bars i.hi,
+.zone-vox.linked .wave-bars i.hi{background:var(--lime)}
+@keyframes waveMove{
+  0%{transform:scaleY(.45)}
+  100%{transform:scaleY(1.32)}
+}
+
+/* Zone 3: 8/8 VERIFIED Matrix */
+.matrix-row{
+  display:flex;align-items:center;justify-content:center;gap:22px;padding:4px 0;
+}
+.led-grid{
+  display:grid;grid-template-columns:repeat(5, 28px);gap:6px;
+}
+.led-cell{
+  height:14px;border-radius:2px;
+  background:#262930;border:1px solid #353942;
+  transition:background .2s,border-color .2s,transform .2s var(--ease);
+}
+.led-cell.on-lime{background:var(--lime);border-color:var(--lime)}
+.led-cell.on-white{background:var(--ink);border-color:var(--ink)}
+.zone-mat:hover .led-cell,
+.zone-mat.linked .led-cell{
+  animation:matSweep 1.35s var(--ease) infinite;
+  animation-delay:calc(var(--i) * 70ms);
+}
+@keyframes matSweep{
+  0%,100%{transform:scale(1);filter:brightness(1)}
+  35%{transform:scale(1.09);background:var(--lime);border-color:var(--lime)}
+}
+.matrix-labels{
+  display:flex;flex-direction:column;gap:2px;
+  font:600 10px/1.35 Mono,ui-monospace,monospace;
+  letter-spacing:.12em;color:var(--muted);
+}
+.zone-mat:hover .matrix-labels span:first-child,
+.zone-mat.linked .matrix-labels span:first-child{color:var(--lime)}
+
+/* LOWER SPLIT: Active Research (left) + Shipped Products (right) */
+.lower-split{
+  display:grid;
+  grid-template-columns:1fr 1.04fr;
+  border-bottom:1px solid var(--line);
+}
+.research-col{
+  padding:36px 44px 44px;
+  border-right:1px solid var(--line);
+}
+.products-col{
+  padding:36px 44px 44px;
+}
+.col-kicker{
+  display:flex;justify-content:space-between;align-items:center;
+  font:600 11px Mono,ui-monospace,monospace;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+.col-kicker .count{color:var(--dim)}
+
+/* Active Research Rows */
+.res-list{list-style:none}
+.res-item{
+  border-top:1px solid var(--line);
+}
+.res-item:last-child{border-bottom:1px solid var(--line)}
+.res-link{
+  display:grid;
+  grid-template-columns:28px 66px 1fr auto;
+  align-items:center;gap:14px;
+  padding:16px 4px;
+  transition:background .2s,padding-left .24s var(--ease);
+}
+.res-link:hover{background:rgba(255,255,255,.02);padding-left:10px}
+.res-idx{font:600 11px Mono,ui-monospace,monospace;color:var(--dim)}
+.res-date{font:500 11.5px Mono,ui-monospace,monospace;color:var(--muted)}
+.res-title{font:500 14.5px Sans,system-ui,sans-serif;color:var(--ink)}
+.res-dots{display:inline-flex;gap:4px}
+.res-dots i{
+  width:6px;height:6px;border-radius:1px;background:#2C3038;display:block;
+  transition:background .2s;
+}
+.res-dots i.lit{background:var(--lime)}
+.res-link:hover .res-dots i{background:#4B5260}
+.res-link:hover .res-dots i.lit{background:var(--lime);transform:scale(1.15)}
+
+/* Shipped Products 2x2 Spec Cards */
+.prod-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.prod-card{
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:18px 18px 16px;
+  display:flex;flex-direction:column;
+  transition:border-color .22s var(--ease),transform .22s var(--ease),background .22s;
+}
+/* Micro corner ticks on hover */
+.prod-card::before,.prod-card::after{
+  content:"";position:absolute;width:7px;height:7px;pointer-events:none;
+  opacity:0;transition:opacity .22s var(--ease);
+}
+.prod-card::before{top:-1px;left:-1px;border-top:2px solid var(--lime);border-left:2px solid var(--lime)}
+.prod-card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--lime);border-right:2px solid var(--lime)}
+.prod-card:hover{
+  border-color:var(--line-hi);
+  background:var(--panel-2);
+  transform:translateY(-2px);
+}
+.prod-card:hover::before,.prod-card:hover::after{opacity:1}
+
+.prod-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
   margin-bottom:8px;
 }
-.proj-card h3{
-  font:700 16.5px Mono,ui-monospace,monospace;letter-spacing:-.02em;
+.prod-card h3{
+  font:700 15.5px Mono,ui-monospace,monospace;letter-spacing:-.02em;
 }
-.proj-arrow{
-  color:var(--dim);font:600 14px Mono,ui-monospace,monospace;
-  transition:color .2s,transform .2s var(--ease);
+.prod-badges{
+  font:500 10.5px Mono,ui-monospace,monospace;color:var(--muted);
+  white-space:nowrap;
 }
-.proj-card:hover .proj-arrow{color:var(--lime);transform:translate(2px,-2px)}
-.proj-desc{
-  font-size:13.5px;color:var(--muted);line-height:1.55;
-  flex:1;margin-bottom:14px;
+.prod-card p{
+  font-size:13px;color:var(--muted);line-height:1.5;flex:1;margin-bottom:14px;
 }
-.proj-meta{
-  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;
+.prod-foot{
+  display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--line);
+  font:600 11px Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;
 }
-.proj-meta span{
-  font:500 11px Mono,ui-monospace,monospace;
-  color:var(--muted);
-  background:rgba(255,255,255,.035);
-  border:1px solid var(--line);
-  border-radius:6px;padding:2px 7px;
+.prod-foot a{
+  color:var(--muted);transition:color .18s;display:inline-flex;align-items:center;gap:4px;
 }
-.proj-links{
-  display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--line);
-  font:600 12px Mono,ui-monospace,monospace;
-}
-.proj-links a{
-  flex:1;text-align:center;padding:7px 8px;border-radius:8px;
-  border:1px solid var(--line);background:rgba(255,255,255,.02);
-  color:var(--ink);transition:border-color .18s,color .18s,background .18s;
-}
-.proj-links a:hover{border-color:rgba(200,245,66,.45);color:var(--lime);background:var(--lime-soft)}
-.proj-links a.secondary{color:var(--muted)}
-.proj-links a.secondary:hover{color:var(--ink);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+.prod-foot a:hover{color:var(--lime)}
+.prod-foot .sp{color:var(--dim)}
 
-/* Proposal Banner */
-.proposal-bar{
-  margin-top:24px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:20px 24px;
-  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
-}
-.proposal-bar h3{font:600 15.5px Sans,system-ui,sans-serif;margin-bottom:3px}
-.proposal-bar p{font-size:13.5px;color:var(--muted)}
-
-/* Engineering Standards (2x2 Architectural Grid) */
-.standards-grid{
-  margin-top:32px;
-  display:grid;grid-template-columns:1fr 1fr;
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  overflow:hidden;
-  background:var(--surface);
-}
-.std-cell{
-  padding:26px 28px;
-  border-right:1px solid var(--line);
+/* SPECS & QUICKSTART BAND */
+.specs-sec{
   border-bottom:1px solid var(--line);
-  display:flex;gap:18px;align-items:flex-start;
-  transition:background .2s var(--ease);
 }
-.std-cell:nth-child(2n){border-right:0}
-.std-cell:nth-last-child(-n+2){border-bottom:0}
-.std-cell:hover{background:rgba(255,255,255,.02)}
-.std-num{
-  font:700 13px Mono,ui-monospace,monospace;
-  color:var(--lime);
-  background:var(--lime-soft);
-  border:1px solid rgba(200,245,66,.22);
-  border-radius:7px;padding:4px 8px;flex-shrink:0;
+.specs-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
 }
-.std-cell h3{font:600 16px Sans,system-ui,sans-serif;margin-bottom:6px}
-.std-cell p{font-size:14px;color:var(--muted);line-height:1.55}
+.spec-cell{
+  padding:28px 30px;
+  border-right:1px solid var(--line);
+  transition:background .2s;
+}
+.spec-cell:last-child{border-right:0}
+.spec-cell:hover{background:rgba(255,255,255,.018)}
+.spec-cell .n{
+  font:600 11px Mono,ui-monospace,monospace;color:var(--lime);
+  letter-spacing:.1em;display:block;margin-bottom:8px;
+}
+.spec-cell h3{font:600 15px Sans,system-ui,sans-serif;margin-bottom:6px}
+.spec-cell p{font-size:13px;color:var(--muted);line-height:1.55}
 
-/* Lab Thesis */
-.thesis-box{
-  position:relative;
-  background:linear-gradient(135deg, rgba(20,23,29,.9), rgba(10,12,15,.95));
-  border:1px solid var(--line-strong);
-  border-radius:var(--radius);
-  padding:40px 44px;
-  overflow:hidden;
+/* Quickstart CLI Bench */
+.cli-sec{
+  display:grid;grid-template-columns:.85fr 1.15fr;
+  border-bottom:1px solid var(--line);
 }
-.thesis-box::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg, var(--lime), rgba(200,245,66,.12), transparent);
+.cli-left{
+  padding:40px 44px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;
 }
-.thesis-box h2{max-width:30ch}
-
-/* Quickstart & CLI */
-.qs-grid{
-  margin-top:32px;
-  display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;
-  align-items:stretch;
+.cli-left h2{
+  font:700 24px/1.2 Sans,system-ui,sans-serif;letter-spacing:-.025em;
+  margin-bottom:10px;
 }
-.qs-steps{display:flex;flex-direction:column;gap:12px}
-.qs-step{
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:18px 20px;
-  transition:border-color .2s var(--ease);
+.cli-left p{font-size:14px;color:var(--muted);max-width:40ch;margin-bottom:20px}
+.cli-right{
+  padding:36px 44px;display:flex;align-items:center;
 }
-.qs-step:hover{border-color:var(--line-strong)}
-.qs-step .tag{
-  font:600 11px Mono,ui-monospace,monospace;
-  text-transform:uppercase;letter-spacing:.09em;
-  color:var(--lime);margin-bottom:6px;
-}
-.qs-step p{font-size:13.5px;color:var(--muted);line-height:1.55}
-.qs-step a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-
 .cli-box{
-  background:#090B0E;
-  border:1px solid var(--line-strong);
-  border-radius:var(--radius);
-  display:flex;flex-direction:column;
-  overflow:hidden;
+  width:100%;background:var(--cli-bg);border:1px solid var(--line-hi);
 }
 .cli-head{
   display:flex;justify-content:space-between;align-items:center;
-  padding:10px 14px;
-  background:var(--surface);
-  border-bottom:1px solid var(--line);
-  gap:10px;flex-wrap:wrap;
+  padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);
+  gap:8px;flex-wrap:wrap;
 }
 .cli-tabs{display:flex;gap:4px;flex-wrap:wrap}
 .cli-tab{
-  font:600 12px Mono,ui-monospace,monospace;
-  color:var(--muted);padding:6px 11px;border-radius:7px;
-  transition:color .18s,background .18s;
+  font:600 11.5px Mono,ui-monospace,monospace;color:var(--muted);
+  padding:5px 10px;border-radius:2px;transition:color .18s,background .18s;
 }
 .cli-tab:hover{color:var(--ink)}
-.cli-tab.active{color:var(--lime);background:var(--lime-soft)}
+.cli-tab.active{color:var(--lime-ink);background:var(--lime)}
+.copy-btn{
+  font:600 11px Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted);border:1px solid var(--line-hi);padding:4px 10px;border-radius:2px;
+  transition:color .18s,border-color .18s;
+}
+.copy-btn:hover{color:var(--lime);border-color:var(--lime)}
 .cli-pre{
-  padding:22px 22px 26px;
-  font:500 13.5px/1.75 Mono,ui-monospace,monospace;
-  color:#E5E9F0;
-  overflow-x:auto;flex:1;
+  padding:18px 20px;font:500 13px/1.7 Mono,ui-monospace,monospace;
+  color:var(--cli-ink);overflow-x:auto;
 }
 
 /* Footer */
-footer{padding:44px 0 54px;color:var(--muted);font-size:13.5px}
-.foot-cols{
-  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px;
-  padding:0 40px;
+footer{color:var(--muted);font-size:13px}
+.foot-inner{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;
+  padding:36px 44px;border-bottom:1px solid var(--line);
 }
-.foot-cols h4{
-  font:600 11.5px Mono,ui-monospace,monospace;
-  text-transform:uppercase;letter-spacing:.1em;
-  color:var(--ink);margin-bottom:12px;
+.foot-inner h4{
+  font:600 11px Mono,ui-monospace,monospace;text-transform:uppercase;
+  letter-spacing:.11em;color:var(--ink);margin-bottom:10px;
 }
-.foot-cols a{display:block;padding:4px 0;color:var(--muted);transition:color .15s}
-.foot-cols a:hover{color:var(--lime)}
-.foot-bottom{
-  margin-top:34px;padding:22px 40px 0;
-  border-top:1px solid var(--line);
+.foot-inner a{display:block;padding:3px 0;color:var(--muted);transition:color .15s}
+.foot-inner a:hover{color:var(--lime)}
+.foot-bar{
   display:flex;justify-content:space-between;align-items:center;
-  font:500 12.5px Mono,ui-monospace,monospace;color:var(--dim);
+  padding:18px 44px;font:500 11.5px Mono,ui-monospace,monospace;color:var(--dim);
   flex-wrap:wrap;gap:12px;
 }
 
 /* Scroll Reveal */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
 /* Responsive */
-@media (max-width:1060px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-left{border-right:0;border-bottom:1px solid var(--line);padding:56px 28px}
-  .hero-right{padding:36px 28px}
-  .pillars-strip{grid-template-columns:1fr 1fr}
-  .pillar-col:nth-child(2n){border-right:0}
-  .pillar-col:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .projects-grid{grid-template-columns:1fr 1fr}
-  .qs-grid{grid-template-columns:1fr}
+@media (max-width:1040px){
+  .hero,.lower-split,.cli-sec{grid-template-columns:1fr}
+  .hero-left,.research-col,.cli-left{border-right:0;border-bottom:1px solid var(--line)}
+  .specs-strip{grid-template-columns:1fr 1fr}
+  .spec-cell:nth-child(2n){border-right:0}
+  .spec-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
-@media (max-width:720px){
-  .wrap{padding:0 16px}
-  .bar nav{display:none}
-  .sec-pad{padding:52px 20px}
-  .hero-left{padding:44px 20px}
-  .hero-right{padding:28px 20px}
-  .pillars-strip{grid-template-columns:1fr}
-  .pillar-col{border-right:0;border-bottom:1px solid var(--line)}
-  .pillar-col:last-child{border-bottom:0}
-  .projects-grid{grid-template-columns:1fr}
-  .standards-grid{grid-template-columns:1fr}
-  .std-cell{border-right:0}
-  .std-cell:nth-last-child(2){border-bottom:1px solid var(--line)}
-  .thesis-box{padding:28px 22px}
-  .foot-cols{grid-template-columns:1fr 1fr;padding:0 20px}
-  .foot-bottom{padding:20px 20px 0}
+@media (max-width:680px){
+  .wrap{padding:0 14px}
+  .bar nav,.stamp .coords{display:none}
+  .hero-left,.hero-right,.research-col,.products-col,.cli-left,.cli-right{padding:28px 18px}
+  .prod-grid,.specs-strip,.foot-inner{grid-template-columns:1fr}
+  .spec-cell{border-right:0;border-bottom:1px solid var(--line)}
+  .spec-cell:last-child{border-bottom:0}
+  .res-link{grid-template-columns:24px 56px 1fr}
+  .res-dots{display:none}
+  .foot-inner,.foot-bar{padding:24px 18px}
 }
 @media (prefers-reduced-motion:reduce){
-  .dot,.flow-line,.scan-beam,.bar-pulse{animation:none}
+  .led,.cad-scan,.wave-bars i,.led-cell,.capy-walker,.capy-svg,.leg-a,.leg-b{animation:none !important}
   .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -650,310 +737,319 @@ footer{padding:44px 0 54px;color:var(--muted);font-size:13.5px}
 <body>
 
 <header class="bar">
-  <div class="wrap">
+  <div class="wrap bar-inner">
     <a class="brand" href="#">
-      <img src="assets/craftlab-mark.svg" alt="CraftLab AI monogram" width="28" height="28">
-      <span>CraftLab AI</span>
+      <span>CRAFTLAB</span><span class="slash">//</span><span>01</span>
+      <span class="cal-sq" aria-hidden="true"></span>
     </a>
     <nav aria-label="Primary">
-      <a href="#pillars">Pillars</a>
-      <a href="#projects">Projects</a>
-      <a href="#principles">Standards</a>
-      <a href="#join">Contribute</a>
+      <a href="#research" class="active">Research</a>
+      <span class="sep">·</span>
+      <a href="#products">Products</a>
+      <span class="sep">·</span>
+      <a href="#specs">Specs</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/craftlab-ai">GitHub</a>
     </nav>
-    <a class="gh-pill" href="https://github.com/craftlab-ai">
-      <span class="dot" aria-hidden="true"></span>
-      <span>GitHub ↗</span>
-    </a>
+    <div class="stamp">
+      <span class="coords" id="coords">X:000 Y:000</span>
+      <span>REV 4.2</span>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark and light theme">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span id="themeLabel">DARK</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="arch-frame">
+  <div class="frame">
 
-    <!-- HERO -->
-    <section class="hero-sec">
-      <div class="hero-grid">
-        <div class="hero-left">
-          <span class="pill"><span class="dot" aria-hidden="true"></span><strong>OPEN SOURCE</strong> · MIT</span>
-          <h1>Modular AI systems, <span class="accent">built in the open</span>.</h1>
-          <p class="hero-sub">Open-source agent skills, deterministic evaluation harnesses, neural voice/video pipelines, and reproducible AI engineering tooling.</p>
-          <div class="cta">
-            <a class="btn" href="#join">Start with Quickstart</a>
-            <a class="btn alt" href="https://github.com/craftlab-ai">Browse Repos ↗</a>
-          </div>
+    <!-- HERO: 2-Column Industrial Drafting Table -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1 class="hero-title">
+          <span>Research.</span>
+          <span>Build.</span>
+          <span>Verify.</span>
+        </h1>
+        <p class="hero-sub">Independent product engineering and applied systems lab. Deterministic tools, verified artifacts, and open specifications.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#products">View Products <span class="arr">→</span></a>
+          <a class="btn alt" href="#research">Lab Notes</a>
         </div>
+        <div class="ref-stamp">REF // SYS.01–04 · CRAFTLAB-AI</div>
+      </div>
 
-        <div class="hero-right">
-          <div class="snapshot" id="snapshotCard">
-            <div class="snap-head">
-              <span class="left"><span class="dot" aria-hidden="true"></span>LAB SNAPSHOT</span>
-              <span class="sys">SYS · ONLINE</span>
+      <div class="hero-right">
+        <div class="instrument-bench" id="bench" aria-label="Interactive lab instrumentation panel">
+          <span class="ch tl" aria-hidden="true"></span>
+          <span class="ch tr" aria-hidden="true"></span>
+          <span class="ch bl" aria-hidden="true"></span>
+          <span class="ch br" aria-hidden="true"></span>
+
+          <div class="bench-head">
+            <span>INSTRUMENTATION / ARTIFACT SPEC // 01-B</span>
+            <span class="live"><span class="led" aria-hidden="true"></span>HOVER TO INSPECT</span>
+          </div>
+
+          <!-- ZONE 1: Isometric CAD Wireframe -->
+          <div class="zone zone-cad" data-zone="cad">
+            <div class="zone-meta">
+              <span>WT=OK · NM=0</span>
+              <span class="status">FORMA-SKILL // CAD HARNESS</span>
             </div>
-            <div class="snap-grid">
-              <div class="metric">
-                <div class="val">04</div>
-                <div class="lbl">Flagship Repos</div>
-              </div>
-              <div class="metric">
-                <div class="val">100%</div>
-                <div class="lbl">Harness Verified</div>
-              </div>
-              <div class="metric">
-                <div class="val">MIT</div>
-                <div class="lbl">Open License</div>
-              </div>
-              <div class="metric">
-                <div class="val">SKILL.md</div>
-                <div class="lbl">Portable Standard</div>
-              </div>
+            <div class="cad-wrap">
+              <svg class="cad-svg" viewBox="0 0 280 142" aria-hidden="true">
+                <!-- Dimension guides -->
+                <path class="cad-dim" d="M56 76 L34 64 M134 32 L112 20 M38 66 L116 22"/>
+                <path class="cad-dim" d="M134 126 L154 136 M224 76 L244 86 M150 134 L240 84"/>
+                <!-- Isometric base part -->
+                <g class="cad-base">
+                  <polygon points="140,26 222,70 140,114 58,70"/>
+                  <polyline points="58,70 58,86 140,130 222,86 222,70"/>
+                  <line x1="140" y1="114" x2="140" y2="130"/>
+                  <!-- Pocket cutout -->
+                  <polygon points="104,70 132,55 156,68 128,83"/>
+                  <line x1="132" y1="55" x2="132" y2="66"/>
+                  <!-- Bore hole -->
+                  <ellipse class="cad-hole" cx="168" cy="58" rx="18" ry="10"/>
+                  <ellipse class="cad-hole" cx="168" cy="63" rx="13" ry="7" stroke-opacity=".5"/>
+                </g>
+                <!-- Animated lime perimeter trace on hover -->
+                <polygon class="cad-trace" points="140,26 222,70 222,86 140,130 58,86 58,70"/>
+                <!-- Subtle vertical scanline on hover -->
+                <line class="cad-scan" x1="140" y1="16" x2="140" y2="134"/>
+              </svg>
             </div>
-            <div class="cmd-bar">
-              <code><span class="prompt">$</span><span id="heroCmd">git clone github.com/craftlab-ai/skillcraft</span></code>
-              <button class="copy-mini" id="copyHeroCmd" type="button">Copy</button>
+          </div>
+
+          <!-- ZONE 2: VOX / MULTI-CAST Acoustic Waveform -->
+          <div class="zone zone-vox" data-zone="vox">
+            <div class="zone-meta">
+              <span>VOX / MULTI-CAST</span>
+              <span class="status">NEURAL TTS // PARSER</span>
+            </div>
+            <div class="vox-wrap">
+              <div class="fader-track"><span class="fader-thumb top"></span></div>
+              <div class="wave-bars" aria-hidden="true">
+                <i style="--h:8px;--d:.7s;--dl:0s"></i>
+                <i style="--h:14px;--d:.65s;--dl:.08s"></i>
+                <i style="--h:24px;--d:.82s;--dl:.12s" class="hi"></i>
+                <i style="--h:16px;--d:.74s;--dl:.2s"></i>
+                <i style="--h:10px;--d:.9s;--dl:.05s"></i>
+                <i style="--h:20px;--d:.68s;--dl:.16s"></i>
+                <i style="--h:34px;--d:.6s;--dl:.04s" class="hi"></i>
+                <i style="--h:26px;--d:.76s;--dl:.22s" class="hi"></i>
+                <i style="--h:14px;--d:.85s;--dl:.1s"></i>
+                <i style="--h:18px;--d:.7s;--dl:.28s"></i>
+                <i style="--h:38px;--d:.58s;--dl:.14s" class="hi"></i>
+                <i style="--h:28px;--d:.72s;--dl:.06s" class="hi"></i>
+                <i style="--h:16px;--d:.84s;--dl:.24s"></i>
+                <i style="--h:12px;--d:.78s;--dl:.18s"></i>
+                <i style="--h:22px;--d:.66s;--dl:.09s"></i>
+                <i style="--h:36px;--d:.62s;--dl:.15s" class="hi"></i>
+                <i style="--h:30px;--d:.74s;--dl:.03s" class="hi"></i>
+                <i style="--h:18px;--d:.8s;--dl:.21s"></i>
+                <i style="--h:26px;--d:.69s;--dl:.11s" class="hi"></i>
+                <i style="--h:14px;--d:.86s;--dl:.26s"></i>
+                <i style="--h:22px;--d:.71s;--dl:.07s"></i>
+                <i style="--h:16px;--d:.77s;--dl:.19s"></i>
+                <i style="--h:10px;--d:.88s;--dl:.13s"></i>
+              </div>
+              <div class="fader-track"><span class="fader-thumb bot"></span></div>
+            </div>
+          </div>
+
+          <!-- ZONE 3: 8/8 VERIFIED Matrix -->
+          <div class="zone zone-mat" data-zone="mat">
+            <div class="zone-meta">
+              <span>8/8 VERIFIED</span>
+              <span class="status">CI HARNESS // CHECK</span>
+            </div>
+            <div class="matrix-row">
+              <div class="led-grid" aria-hidden="true">
+                <span class="led-cell on-lime" style="--i:0"></span>
+                <span class="led-cell on-lime" style="--i:1"></span>
+                <span class="led-cell on-white" style="--i:2"></span>
+                <span class="led-cell on-lime" style="--i:3"></span>
+                <span class="led-cell on-lime" style="--i:4"></span>
+                <span class="led-cell on-lime" style="--i:5"></span>
+                <span class="led-cell on-white" style="--i:6"></span>
+                <span class="led-cell on-lime" style="--i:7"></span>
+                <span class="led-cell on-white" style="--i:8"></span>
+                <span class="led-cell on-white" style="--i:9"></span>
+              </div>
+              <div class="matrix-labels">
+                <span>PASS</span>
+                <span>LOCK</span>
+                <span>SYNC</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- 01 / RESEARCH PILLARS -->
-    <section id="pillars" class="pillars-sec reveal">
-      <div class="pillars-strip">
-        <div class="pillar-col">
-          <span class="num">01</span>
-          <h3>Agent Skills</h3>
-          <p>Self-contained <code>SKILL.md</code> modules giving coding and creative agents repeatable, verified workflows.</p>
-        </div>
-        <div class="pillar-col">
-          <span class="num">02</span>
-          <h3>Harnesses</h3>
-          <p>Strict verification loops, CLI wrappers, and deterministic checks so outputs are measured, not guessed.</p>
-        </div>
-        <div class="pillar-col">
-          <span class="num">03</span>
-          <h3>AI Agents</h3>
-          <p>End-to-end autonomous task pipelines bridging planning, tool execution, multimodal media, and review.</p>
-        </div>
-        <div class="pillar-col">
-          <span class="num">04</span>
-          <h3>Open Research</h3>
-          <p>Applied experiments in neural voice casting, programmatic video synthesis, 3D CAD, and benchmarks.</p>
+      <!-- Subtle Capybara Walking Along the Structural Line -->
+      <div class="capy-rail" aria-hidden="true">
+        <div class="capy-walker" title="CAPY // LAB MASCOT">
+          <svg class="capy-svg" viewBox="0 0 46 28" fill="none">
+            <!-- Back-pair legs -->
+            <line class="capy-leg leg-b" x1="14" y1="20" x2="13" y2="26.5"/>
+            <line class="capy-leg leg-a" x1="30" y1="20" x2="31" y2="26.5"/>
+            <!-- Capybara body + boxy snout + small ear -->
+            <path class="capy-body" d="M8 17.5 C7.5 12.2 12 9.5 19.5 9.5 C24.5 9.5 27.5 10.2 30.2 9.2 L31.2 7.2 C32.3 6.8 33.4 7.6 33.4 8.9 C36.2 9.3 39.2 10.4 40.5 12.2 L41 14.8 C41 16.2 39.8 17 38.2 17.1 L34.8 17.2 C33.8 19.3 31.8 20.5 28.5 20.5 L14.5 20.5 C10.6 20.5 8.3 19.6 8 17.5 Z"/>
+            <!-- Front-pair legs -->
+            <line class="capy-leg leg-a" x1="17" y1="20" x2="16.5" y2="26.5"/>
+            <line class="capy-leg leg-b" x1="27.5" y1="20" x2="28" y2="26.5"/>
+            <!-- Calm eye & subtle nostril -->
+            <circle class="capy-eye" cx="35.6" cy="11.8" r=".9"/>
+          </svg>
         </div>
       </div>
     </section>
 
-    <!-- 02 / LAB PROJECTS -->
-    <section id="projects" class="sec-pad reveal">
-      <div class="projects-head">
+    <!-- LOWER SPLIT: Active Research + Shipped Products -->
+    <section class="lower-split reveal">
+      <div class="research-col" id="research">
+        <div class="col-kicker">
+          <span>Active Research</span>
+          <span class="count">04 LOGS</span>
+        </div>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://github.com/craftlab-ai/forma-skill" data-link-zone="cad">
+              <span class="res-idx">01</span>
+              <span class="res-date">2026.12</span>
+              <span class="res-title">Deterministic CAD mesh verification with zero non-manifold edges</span>
+              <span class="res-dots" aria-hidden="true"><i></i><i></i><i class="lit"></i></span>
+            </a>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://github.com/craftlab-ai/voxcraft" data-link-zone="vox">
+              <span class="res-idx">02</span>
+              <span class="res-date">2026.11</span>
+              <span class="res-title">Multi-speaker neural dialogue parsing and character voice casting</span>
+              <span class="res-dots" aria-hidden="true"><i></i><i class="lit"></i></span>
+            </a>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://github.com/craftlab-ai/wondercraft" data-link-zone="mat">
+              <span class="res-idx">03</span>
+              <span class="res-date">2026.10</span>
+              <span class="res-title">Adaptive FSRS spaced-repetition micro-lesson agent loops</span>
+              <span class="res-dots" aria-hidden="true"><i></i><i class="lit"></i></span>
+            </a>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://github.com/craftlab-ai/skillcraft" data-link-zone="mat">
+              <span class="res-idx">04</span>
+              <span class="res-date">2026.09</span>
+              <span class="res-title">Programmatic 9:16 video assembly with word-synced captions</span>
+              <span class="res-dots" aria-hidden="true"><i></i><i></i></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="products-col" id="products">
+        <div class="col-kicker">
+          <span>Shipped Products</span>
+          <span class="count">MIT OPEN SOURCE</span>
+        </div>
+        <div class="prod-grid">
+          <article class="prod-card" data-link-zone="mat">
+            <div class="prod-head">
+              <h3>skillcraft</h3>
+              <span class="prod-badges">[SKILL] [MIT]</span>
+            </div>
+            <p>Turns technical topics or scripts into narrated 9:16 explainer MP4s with synced captions and procedural SFX.</p>
+            <div class="prod-foot">
+              <a href="https://github.com/craftlab-ai/skillcraft">Repo ↗</a>
+              <span class="sp">/</span>
+              <a href="/skillcraft/">Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="prod-card" data-link-zone="mat">
+            <div class="prod-head">
+              <h3>wondercraft</h3>
+              <span class="prod-badges">[TUTOR] [MIT]</span>
+            </div>
+            <p>AI tutor skill turning any topic or notes into 3-minute micro-lessons with XP, streaks, and FSRS reviews.</p>
+            <div class="prod-foot">
+              <a href="https://github.com/craftlab-ai/wondercraft">Repo ↗</a>
+              <span class="sp">/</span>
+              <a href="/wondercraft/">Project ↗</a>
+            </div>
+          </article>
+
+          <article class="prod-card" data-link-zone="vox">
+            <div class="prod-head">
+              <h3>voxcraft</h3>
+              <span class="prod-badges">[VOICE] [MIT]</span>
+            </div>
+            <p>Multi-voice neural TTS &amp; dialogue parser separating narrator and characters in browser or local Python.</p>
+            <div class="prod-foot">
+              <a href="https://github.com/craftlab-ai/voxcraft">Repo ↗</a>
+              <span class="sp">/</span>
+              <a href="/voxcraft/">Web App ↗</a>
+            </div>
+          </article>
+
+          <article class="prod-card" data-link-zone="cad">
+            <div class="prod-head">
+              <h3>forma-skill</h3>
+              <span class="prod-badges">[CAD] [MIT]</span>
+            </div>
+            <p>Tested Forma-Pipe recipes and strict <code>WT=ok NM=0</code> verification harness for AI 3D CAD modeling.</p>
+            <div class="prod-foot">
+              <a href="https://github.com/craftlab-ai/forma-skill">Repo ↗</a>
+              <span class="sp">/</span>
+              <a href="https://github.com/craftlab-ai/forma-skill/blob/main/SKILL.md">SKILL.md ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING SPECS STRIP -->
+    <section id="specs" class="specs-sec reveal">
+      <div class="specs-strip">
+        <div class="spec-cell">
+          <span class="n">SPEC // 01</span>
+          <h3>Open by default</h3>
+          <p>MIT-licensed repositories with transparent architecture, roadmaps, and reproducible local scripts.</p>
+        </div>
+        <div class="spec-cell">
+          <span class="n">SPEC // 02</span>
+          <h3>Agent &amp; human readable</h3>
+          <p>Every tool pairs a human <code>README.md</code> with structured specs like <code>SKILL.md</code> or <code>AGENTS.md</code>.</p>
+        </div>
+        <div class="spec-cell">
+          <span class="n">SPEC // 03</span>
+          <h3>Harness-verified</h3>
+          <p>Strict validation flags, smoke tests, and deterministic artifacts before claiming a workflow works.</p>
+        </div>
+        <div class="spec-cell">
+          <span class="n">SPEC // 04</span>
+          <h3>Zero hype, real craft</h3>
+          <p>We credit upstream projects, document edge cases honestly, and keep all tooling lightweight.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICKSTART CLI BENCH -->
+    <section id="quickstart" class="cli-sec reveal">
+      <div class="cli-left">
+        <div class="col-kicker" style="margin-bottom:10px"><span>Quickstart // Local Run</span></div>
+        <h2>Run any lab artifact in three commands.</h2>
+        <p>Clone a repository, execute its verification harness locally, or submit a new research proposal directly on GitHub.</p>
         <div>
-          <div class="kicker">02 / Lab Projects</div>
-          <h2>Inspectable repos you can clone, verify, and extend.</h2>
+          <a class="btn alt" href="https://github.com/craftlab-ai/.github/issues/new?template=research-proposal.yml">Propose Research <span class="arr">→</span></a>
         </div>
       </div>
-
-      <div class="filter-tabs" role="tablist" aria-label="Filter projects by pillar">
-        <button class="flt active" data-filter="all" type="button">All (4)</button>
-        <button class="flt" data-filter="skills" type="button">Skills</button>
-        <button class="flt" data-filter="harnesses" type="button">Harnesses</button>
-        <button class="flt" data-filter="agents" type="button">Agents</button>
-        <button class="flt" data-filter="research" type="button">Research</button>
-      </div>
-
-      <div class="projects-grid">
-        <!-- skillcraft -->
-        <article class="proj-card" data-pillars="skills agents research">
-          <div class="schematic" aria-hidden="true">
-            <span class="schematic-tag">SKILL · VIDEO</span>
-            <svg viewBox="0 0 260 130" fill="none">
-              <rect x="18" y="54" width="54" height="24" rx="5" fill="#14181F" stroke="#C8F542" stroke-width="1.2"/>
-              <text x="45" y="69" text-anchor="middle" fill="#C8F542" font-family="Mono,monospace" font-size="8.5">SCRIPT</text>
-              <path class="flow-line" d="M72 66 H104" stroke="#C8F542" stroke-width="1.2"/>
-              <rect x="104" y="32" width="54" height="22" rx="5" fill="#12151B" stroke="rgba(255,255,255,.2)"/>
-              <text x="131" y="46" text-anchor="middle" fill="#A1A7B3" font-family="Mono,monospace" font-size="8">TTS</text>
-              <rect x="104" y="78" width="54" height="22" rx="5" fill="#12151B" stroke="rgba(255,255,255,.2)"/>
-              <text x="131" y="92" text-anchor="middle" fill="#A1A7B3" font-family="Mono,monospace" font-size="8">SCENES</text>
-              <path class="flow-line" d="M88 66 V43 H104 M88 66 V89 H104" stroke="rgba(200,245,66,.55)" stroke-width="1.1"/>
-              <path class="flow-line" d="M158 43 H174 V66 H190 M158 89 H174 V66" stroke="rgba(255,255,255,.28)" stroke-width="1.1"/>
-              <rect x="190" y="52" width="52" height="28" rx="5" fill="#14181F" stroke="rgba(200,245,66,.55)"/>
-              <text x="216" y="69" text-anchor="middle" fill="#F4F5F2" font-family="Mono,monospace" font-size="8.5">9:16 MP4</text>
-            </svg>
-          </div>
-          <div class="proj-top">
-            <h3>skillcraft</h3>
-            <span class="proj-arrow">↗</span>
-          </div>
-          <p class="proj-desc">Turns a technical topic or script into a vertical 9:16 explainer MP4 with neural narration, word-synced captions, and procedural SFX.</p>
-          <div class="proj-meta"><span>Python</span><span>Playwright</span><span>ffmpeg</span><span>MIT</span></div>
-          <div class="proj-links">
-            <a href="https://github.com/craftlab-ai/skillcraft">Repository</a>
-            <a class="secondary" href="/skillcraft/">Demo ↗</a>
-          </div>
-        </article>
-
-        <!-- wondercraft -->
-        <article class="proj-card" data-pillars="skills agents research">
-          <div class="schematic" aria-hidden="true">
-            <span class="schematic-tag">AGENT · FSRS</span>
-            <svg viewBox="0 0 260 130" fill="none">
-              <rect x="26" y="30" width="208" height="76" rx="7" fill="#0B0D11" stroke="rgba(255,255,255,.12)"/>
-              <line x1="42" y1="92" x2="218" y2="92" stroke="rgba(255,255,255,.12)"/>
-              <rect class="bar-pulse" x="54" y="68" width="16" height="24" rx="2" fill="rgba(255,255,255,.18)"/>
-              <rect class="bar-pulse d2" x="82" y="56" width="16" height="36" rx="2" fill="rgba(255,255,255,.22)"/>
-              <rect class="bar-pulse d3" x="110" y="48" width="16" height="44" rx="2" fill="rgba(255,255,255,.28)"/>
-              <rect class="bar-pulse" x="138" y="60" width="16" height="32" rx="2" fill="rgba(255,255,255,.22)"/>
-              <rect class="bar-pulse d2" x="166" y="42" width="16" height="50" rx="2" fill="#C8F542" fill-opacity=".85"/>
-              <path class="flow-line" d="M54 64 Q110 38 174 38" stroke="#C8F542" stroke-width="1.2"/>
-              <text x="196" y="52" fill="#C8F542" font-family="Mono,monospace" font-size="8">+XP</text>
-            </svg>
-          </div>
-          <div class="proj-top">
-            <h3>wondercraft</h3>
-            <span class="proj-arrow">↗</span>
-          </div>
-          <p class="proj-desc">Turns any topic or notes into 3-minute micro-lessons inside your AI agent with a Socratic tutor, XP, streaks, and FSRS spaced repetition.</p>
-          <div class="proj-meta"><span>AI Tutor</span><span>FSRS</span><span>SKILL.md</span><span>MIT</span></div>
-          <div class="proj-links">
-            <a href="https://github.com/craftlab-ai/wondercraft">Repository</a>
-            <a class="secondary" href="/wondercraft/">Project ↗</a>
-          </div>
-        </article>
-
-        <!-- voxcraft -->
-        <article class="proj-card" data-pillars="research skills agents">
-          <div class="schematic" aria-hidden="true">
-            <span class="schematic-tag">VOICE · TTS</span>
-            <svg viewBox="0 0 260 130" fill="none">
-              <rect x="20" y="52" width="56" height="26" rx="5" fill="#14181F" stroke="#C8F542" stroke-width="1.2"/>
-              <text x="48" y="68" text-anchor="middle" fill="#C8F542" font-family="Mono,monospace" font-size="8">PARSER</text>
-              <path class="flow-line" d="M76 65 H112 M112 65 V42 H134 M112 65 V88 H134" stroke="#C8F542" stroke-width="1.1"/>
-              <rect x="134" y="31" width="96" height="22" rx="5" fill="#12151B" stroke="rgba(255,255,255,.18)"/>
-              <text x="182" y="45" text-anchor="middle" fill="#E5E9F0" font-family="Mono,monospace" font-size="8">NARRATOR · V1</text>
-              <rect x="134" y="77" width="96" height="22" rx="5" fill="#12151B" stroke="rgba(255,255,255,.18)"/>
-              <text x="182" y="91" text-anchor="middle" fill="#A1A7B3" font-family="Mono,monospace" font-size="8">CAST · V2..VN</text>
-              <circle cx="112" cy="65" r="3" fill="#C8F542"/>
-            </svg>
-          </div>
-          <div class="proj-top">
-            <h3>voxcraft</h3>
-            <span class="proj-arrow">↗</span>
-          </div>
-          <p class="proj-desc">Multi-voice neural TTS and dialogue-parsing engine separating narrator and characters with emotion pacing in browser or Python.</p>
-          <div class="proj-meta"><span>Neural TTS</span><span>edge-tts</span><span>Web + Py</span><span>MIT</span></div>
-          <div class="proj-links">
-            <a href="https://github.com/craftlab-ai/voxcraft">Repository</a>
-            <a class="secondary" href="/voxcraft/">Web App ↗</a>
-          </div>
-        </article>
-
-        <!-- forma-skill -->
-        <article class="proj-card" data-pillars="skills harnesses agents">
-          <div class="schematic" aria-hidden="true">
-            <span class="schematic-tag">HARNESS · CAD</span>
-            <svg viewBox="0 0 260 130" fill="none">
-              <rect x="26" y="28" width="208" height="78" rx="7" fill="#0B0D11" stroke="rgba(255,255,255,.14)"/>
-              <rect x="38" y="42" width="184" height="14" rx="3" fill="rgba(255,255,255,.04)"/>
-              <text x="46" y="52" fill="#8E95A3" font-family="Mono,monospace" font-size="8">$ forma-3d model --strict</text>
-              <rect x="38" y="64" width="184" height="14" rx="3" fill="rgba(200,245,66,.09)" stroke="rgba(200,245,66,.35)" stroke-width=".8"/>
-              <text x="46" y="74" fill="#C8F542" font-family="Mono,monospace" font-size="8">WT=ok  NM=0  CI: 8/8 PASS</text>
-              <rect x="38" y="85" width="120" height="10" rx="2" fill="rgba(255,255,255,.05)"/>
-              <rect class="scan-beam" x="122" y="28" width="18" height="78" fill="url(#scanGrad)"/>
-              <defs>
-                <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#C8F542" stop-opacity="0"/>
-                  <stop offset="50%" stop-color="#C8F542" stop-opacity=".24"/>
-                  <stop offset="100%" stop-color="#C8F542" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <div class="proj-top">
-            <h3>forma-skill</h3>
-            <span class="proj-arrow">↗</span>
-          </div>
-          <p class="proj-desc">Tested Forma-Pipe recipes and strict verification harness teaching AI coding agents to model watertight 3D CAD assets (<code>WT=ok NM=0</code>).</p>
-          <div class="proj-meta"><span>Harness</span><span>3D CAD</span><span>MCP/CLI</span><span>MIT</span></div>
-          <div class="proj-links">
-            <a href="https://github.com/craftlab-ai/forma-skill">Repository</a>
-            <a class="secondary" href="https://github.com/craftlab-ai/forma-skill/blob/main/SKILL.md">SKILL.md ↗</a>
-          </div>
-        </article>
-      </div>
-
-      <div class="proposal-bar">
-        <div>
-          <h3>New harnesses, agents &amp; research prototypes incoming.</h3>
-          <p>Have an idea for an evaluation harness, agent skill, or AI experiment? Open a lab proposal.</p>
-        </div>
-        <a class="btn alt" href="https://github.com/craftlab-ai/.github/issues/new?template=research-proposal.yml">Propose an experiment ↗</a>
-      </div>
-    </section>
-
-    <!-- 03 / ENGINEERING STANDARDS -->
-    <section id="principles" class="sec-pad reveal">
-      <div class="kicker">03 / Engineering Standards</div>
-      <h2>How every CraftLab AI project is built.</h2>
-      <div class="standards-grid">
-        <div class="std-cell">
-          <span class="std-num">01</span>
-          <div>
-            <h3>Open source first</h3>
-            <p>MIT-licensed repositories with transparent architecture, roadmaps, and reproducible local scripts.</p>
-          </div>
-        </div>
-        <div class="std-cell">
-          <span class="std-num">02</span>
-          <div>
-            <h3>Agent &amp; human readable</h3>
-            <p>Every tool pairs a human <code>README.md</code> with structured specs like <code>SKILL.md</code>, <code>AGENTS.md</code>, or <code>llms.txt</code>.</p>
-          </div>
-        </div>
-        <div class="std-cell">
-          <span class="std-num">03</span>
-          <div>
-            <h3>Harness-verified outputs</h3>
-            <p>Strict validation flags, smoke tests, and deterministic artifacts before claiming a workflow works.</p>
-          </div>
-        </div>
-        <div class="std-cell">
-          <span class="std-num">04</span>
-          <div>
-            <h3>Zero hype, real craft</h3>
-            <p>We credit upstream projects, document edge cases and limits honestly, and keep tooling lightweight.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / LAB THESIS -->
-    <section id="mission" class="sec-pad reveal">
-      <div class="thesis-box">
-        <div class="kicker">04 / Lab Thesis</div>
-        <h2>Make AI capabilities modular, verifiable, and <span style="color:var(--lime)">open to inspect and remix</span>.</h2>
-        <p class="sec-lead">Modern AI systems are only as reliable as the skills, harnesses, and feedback loops around them. CraftLab AI exists to research and ship clean building blocks anyone — human or agent — can run locally.</p>
-      </div>
-    </section>
-
-    <!-- 05 / QUICKSTART & CONTRIBUTE -->
-    <section id="join" class="sec-pad reveal" style="border-bottom:0">
-      <div class="kicker">05 / Quickstart &amp; Contribute</div>
-      <h2>Run a lab project in three commands.</h2>
-      <div class="qs-grid">
-        <div class="qs-steps">
-          <div class="qs-step">
-            <div class="tag">1 / Experiment</div>
-            <p>Clone any repo, run its strict check or local server, and open issues with real logs or edge cases.</p>
-          </div>
-          <div class="qs-step">
-            <div class="tag">2 / Build a Skill or Harness</div>
-            <p>Pick an open issue or add a verified recipe, benchmark, or agent skill via Pull Request.</p>
-          </div>
-          <div class="qs-step">
-            <div class="tag">3 / Propose Research</div>
-            <p>Submit a <a href="https://github.com/craftlab-ai/.github/issues/new?template=research-proposal.yml">research proposal</a> describing the hypothesis, target agents, and verification metric.</p>
-          </div>
-        </div>
-
+      <div class="cli-right">
         <div class="cli-box">
           <div class="cli-head">
             <div class="cli-tabs">
@@ -962,7 +1058,7 @@ footer{padding:44px 0 54px;color:var(--muted);font-size:13.5px}
               <button class="cli-tab" data-cli="voxcraft" type="button">voxcraft</button>
               <button class="cli-tab" data-cli="forma" type="button">forma-skill</button>
             </div>
-            <button class="copy-mini" id="copyCli" type="button">Copy</button>
+            <button class="copy-btn" id="copyCli" type="button">Copy</button>
           </div>
           <pre class="cli-pre" id="cliCode">git clone https://github.com/craftlab-ai/skillcraft
 cd skillcraft
@@ -972,45 +1068,44 @@ python3 make.py examples/voxcraft --theme lime</pre>
       </div>
     </section>
 
+    <!-- FOOTER -->
+    <footer>
+      <div class="foot-inner">
+        <div>
+          <div class="brand" style="margin-bottom:10px">
+            <span>CRAFTLAB</span><span class="slash">//</span><span>01</span>
+            <span class="cal-sq" aria-hidden="true"></span>
+          </div>
+          <p style="max-width:28ch">Open AI research and product engineering lab for skills, harnesses, agents, and applied prototypes.</p>
+        </div>
+        <div>
+          <h4>Repositories</h4>
+          <a href="https://github.com/craftlab-ai/skillcraft">skillcraft</a>
+          <a href="https://github.com/craftlab-ai/wondercraft">wondercraft</a>
+          <a href="https://github.com/craftlab-ai/voxcraft">voxcraft</a>
+          <a href="https://github.com/craftlab-ai/forma-skill">forma-skill</a>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <a href="https://github.com/craftlab-ai/.github/blob/main/CONTRIBUTING.md">Contributing</a>
+          <a href="https://github.com/craftlab-ai/.github/blob/main/SECURITY.md">Security</a>
+          <a href="https://github.com/craftlab-ai/.github/issues/new?template=research-proposal.yml">Proposals</a>
+        </div>
+        <div>
+          <h4>Organization</h4>
+          <a href="https://github.com/craftlab-ai">GitHub</a>
+          <a href="#research">Active Research</a>
+          <a href="#specs">Engineering Specs</a>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>MIT LICENSED · © CRAFTLAB AI</span>
+        <span>CRAFTLAB-AI.GITHUB.IO</span>
+      </div>
+    </footer>
+
   </div>
 </main>
-
-<footer class="wrap">
-  <div class="arch-frame" style="border-top:1px solid var(--line);padding:44px 0 36px">
-    <div class="foot-cols">
-      <div>
-        <div class="brand" style="margin-bottom:10px">
-          <img src="assets/craftlab-mark.svg" alt="CraftLab AI monogram" width="26" height="26">
-          <span>CraftLab AI</span>
-        </div>
-        <p style="max-width:26ch">Open AI research and engineering lab for skills, harnesses, agents, and applied prototypes.</p>
-      </div>
-      <div>
-        <h4>Repositories</h4>
-        <a href="https://github.com/craftlab-ai/skillcraft">skillcraft</a>
-        <a href="https://github.com/craftlab-ai/wondercraft">wondercraft</a>
-        <a href="https://github.com/craftlab-ai/voxcraft">voxcraft</a>
-        <a href="https://github.com/craftlab-ai/forma-skill">forma-skill</a>
-      </div>
-      <div>
-        <h4>Community</h4>
-        <a href="https://github.com/craftlab-ai/.github/blob/main/CONTRIBUTING.md">Contributing</a>
-        <a href="https://github.com/craftlab-ai/.github/blob/main/SECURITY.md">Security</a>
-        <a href="https://github.com/craftlab-ai/.github/issues/new?template=research-proposal.yml">Proposals</a>
-      </div>
-      <div>
-        <h4>Organization</h4>
-        <a href="https://github.com/craftlab-ai">GitHub</a>
-        <a href="#pillars">Research Pillars</a>
-        <a href="#mission">Lab Thesis</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>MIT licensed projects · © CraftLab AI</span>
-      <span>craftlab-ai.github.io</span>
-    </div>
-  </div>
-</footer>
 
 <script>
 const cmds = {
@@ -1020,20 +1115,55 @@ const cmds = {
   forma: `git clone https://github.com/craftlab-ai/forma-skill\ncd forma-skill\nbash tests/run_examples.sh`
 };
 
-// Filter tabs
-document.querySelectorAll('.flt').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.flt').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('.projects-grid .proj-card').forEach(card => {
-      const show = f === 'all' || card.dataset.pillars.split(' ').includes(f);
-      card.classList.toggle('hidden', !show);
-    });
+// Theme toggle (Dark default <-> Light paper mode)
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+const themeLbl = document.getElementById('themeLabel');
+function applyTheme(t) {
+  if (t === 'light') {
+    root.setAttribute('data-theme', 'light');
+    if (themeLbl) themeLbl.textContent = 'LIGHT';
+  } else {
+    root.removeAttribute('data-theme');
+    if (themeLbl) themeLbl.textContent = 'DARK';
+  }
+}
+try {
+  const saved = localStorage.getItem('craftlab-theme');
+  if (saved) applyTheme(saved);
+} catch (_) {}
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try { localStorage.setItem('craftlab-theme', next); } catch (_) {}
   });
+}
+
+// Live drafting coordinates in header when moving across the instrumentation bench
+const bench = document.getElementById('bench');
+const coords = document.getElementById('coords');
+if (bench && coords) {
+  bench.addEventListener('pointermove', (e) => {
+    const r = bench.getBoundingClientRect();
+    const x = Math.max(0, Math.min(999, Math.round(e.clientX - r.left)));
+    const y = Math.max(0, Math.min(999, Math.round(e.clientY - r.top)));
+    coords.textContent = `X:${String(x).padStart(3,'0')} Y:${String(y).padStart(3,'0')}`;
+  });
+  bench.addEventListener('pointerleave', () => {
+    coords.textContent = 'X:000 Y:000';
+  });
+}
+
+// Link research rows & product cards to corresponding instrumentation zone
+document.querySelectorAll('[data-link-zone]').forEach(el => {
+  const z = document.querySelector(`.zone[data-zone="${el.dataset.linkZone}"]`);
+  if (!z) return;
+  el.addEventListener('pointerenter', () => z.classList.add('linked'));
+  el.addEventListener('pointerleave', () => z.classList.remove('linked'));
 });
 
-// CLI tabs
+// CLI tabs & copy
 document.querySelectorAll('.cli-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.cli-tab').forEach(t => t.classList.remove('active'));
@@ -1041,31 +1171,13 @@ document.querySelectorAll('.cli-tab').forEach(tab => {
     document.getElementById('cliCode').textContent = cmds[tab.dataset.cli];
   });
 });
+document.getElementById('copyCli').addEventListener('click', async (e) => {
+  await navigator.clipboard.writeText(document.getElementById('cliCode').textContent);
+  e.target.textContent = 'Copied ✓';
+  setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
+});
 
-// Copy helpers
-async function bindCopy(btnId, textFn) {
-  const btn = document.getElementById(btnId);
-  if (!btn) return;
-  btn.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(textFn());
-    btn.textContent = 'Copied ✓';
-    setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
-  });
-}
-bindCopy('copyCli', () => document.getElementById('cliCode').textContent);
-bindCopy('copyHeroCmd', () => document.getElementById('heroCmd').textContent);
-
-// Subtle pointer spotlight on Lab Snapshot panel
-const snap = document.getElementById('snapshotCard');
-if (snap) {
-  snap.addEventListener('pointermove', (e) => {
-    const r = snap.getBoundingClientRect();
-    snap.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-    snap.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-  });
-}
-
-// Smooth scroll reveal
+// Scroll reveal
 const io = new IntersectionObserver((entries) => {
   entries.forEach(en => {
     if (en.isIntersecting) {
